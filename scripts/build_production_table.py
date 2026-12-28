@@ -8,6 +8,7 @@ DERIVED), or reported as NOT MEASURED.
 
 from __future__ import annotations
 
+import argparse
 import glob
 import json
 import statistics
@@ -22,6 +23,10 @@ def load(p: str) -> dict:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--output", default=R / "production/systems_summary.json", type=Path)
+    p = ap.parse_args().output
+
     a0 = load(R / "arm0/regime_full.json")
     a1 = [load(f) for f in sorted(glob.glob(str(R / "arm1/regime_full_seed*.json")))]
     a2 = load(R / "arm2/test_in_distribution.json")
@@ -117,7 +122,6 @@ def main() -> None:
             "hours": hours_per_million,
         },
     }
-    p = R / "production/systems_summary.json"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(f"wrote {p}")
