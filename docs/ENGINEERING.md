@@ -11,6 +11,7 @@ flowchart LR
     PR --> SEC["security.yml<br/>CodeQL, package audit"]
     W["Every Monday"] --> SEC
     M["On request"] --> B["benchmark.yml<br/>Arm 0 from the<br/>public dataset"]
+    D["Demo change<br/>on main"] --> H["deploy-demo.yml<br/>upload, then test<br/>the public page"]
 ```
 
 | Workflow | Job | What it proves |
@@ -18,9 +19,11 @@ flowchart LR
 | [`ci.yml`](../.github/workflows/ci.yml) | Lint, types and committed results | Ruff and mypy pass, and the summaries and plots rebuild from the result files |
 | | Tests | The suite passes on Python 3.11 and 3.13 with at least 90% line coverage of `src/` |
 | | MLX tests | The LoRA code works on MLX's CPU build and the Arm 2 to 4 scripts load |
-| [`security.yml`](../.github/workflows/security.yml) | CodeQL | No known insecure pattern in the Python code or the workflows |
+| | Demo | The page shows the committed results, its model agrees with scikit-learn, and it works in a browser |
+| [`security.yml`](../.github/workflows/security.yml) | CodeQL | No known insecure pattern in the Python code, the demo's JavaScript or the workflows |
 | | Known vulnerabilities | No unaccepted advisory affects a package in `uv.lock` |
-| [`benchmark.yml`](../.github/workflows/benchmark.yml) | Arm 0 | The published Arm 0 accuracy can be reproduced from the raw data |
+| [`benchmark.yml`](../.github/workflows/benchmark.yml) | Arm 0 | The published Arm 0 accuracy can be reproduced from the raw data. It also trains the demo's model |
+| [`deploy-demo.yml`](../.github/workflows/deploy-demo.yml) | Upload, then test | The public demo serves the files on `main` and works without an account |
 
 CI installs exactly what `uv.lock` pins and fails if the lock is out of date. The
 coverage figure counts `src/` only. The scripts run as separate processes in the
@@ -74,8 +77,8 @@ compared, because it belongs to the machine that measured it.
 To run the same steps on GitHub, open the
 [workflow page](https://github.com/Sudeepxe/TriageBench/actions/workflows/benchmark.yml)
 and choose **Run workflow**, or add the `benchmark` label to a pull request. The
-comparison appears in the run summary. Only metrics and issue ids are kept, never
-the dataset text.
+comparison appears in the run summary. It keeps metrics, issue ids and the [demo](../demo/README.md)'s
+model with its 20 short sample issues, never the full dataset text.
 
 **First run, 2026-12-28:** [passed](https://github.com/Sudeepxe/TriageBench/actions/runs/52335485060)
 on a GitHub Linux runner (AMD EPYC 7763, 4 CPUs, 16 GB). The published run used an
@@ -108,9 +111,13 @@ machines.
 - **Packages:** `make audit` checks every pinned package, with all extras, against
   the public advisory databases. Exceptions are listed in the `Makefile` and
   explained in [SECURITY.md](../SECURITY.md).
-- **Code:** CodeQL scans the Python code and the workflow files.
-- **Workflows:** actions are pinned to full commit hashes, tokens are read-only
-  apart from uploading CodeQL findings, and no workflow uses a secret.
+- **Code:** CodeQL scans the Python code, the demo's JavaScript and the workflow
+  files.
+- **Workflows:** actions are pinned to full commit hashes and GitHub tokens are
+  read-only, with two exceptions: uploading CodeQL findings, and the job that
+  commits a retrained demo model to a labelled pull request.
+- **Secrets:** there is one, `HF_TOKEN`. Only `deploy-demo.yml` reads it, only on
+  `main`, and only in the step that uploads the demo.
 - **Updates:** Dependabot proposes one grouped update a month for packages and one
   for actions, after a seven-day wait.
 

@@ -24,6 +24,7 @@
 
 - [Reproducing the experiments](REPRODUCING.md): data preparation, each model arm and the analysis steps.
 - [Engineering](ENGINEERING.md): tests, CI, result checks and security scanning.
+- [Demo](../demo/README.md): how the browser demo is built, checked and deployed.
 - [Contributing](../CONTRIBUTING.md): checks to run and rules for changing results.
 
 ## README figures
