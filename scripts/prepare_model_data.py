@@ -31,6 +31,7 @@ from triagebench.data.csv_parser import (  # noqa: E402
     iter_rows,
     parse_history,
 )
+from triagebench.utils.reproducibility import describe_machine  # noqa: E402
 
 
 def peak_rss_mb() -> float:
@@ -129,7 +130,7 @@ def main() -> None:
             "streaming row-by-row via csv.reader (triagebench.data.csv_parser.iter_rows); "
             "the 15.34GB raw file is never loaded into memory at once."
         ),
-        "hardware": "Apple M5 MacBook Pro, 16GB unified memory",
+        "hardware": describe_machine(),
         "verdict": "PASS" if peak_mb < 4000 else "REVIEW",
     }
     args.headroom_report.parent.mkdir(parents=True, exist_ok=True)

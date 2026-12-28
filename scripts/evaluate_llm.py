@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import platform
 import sys
 import time
 from pathlib import Path
@@ -32,7 +31,7 @@ from triagebench.models.llm_prompting import (  # noqa: E402
     build_naive_prompt,
     match_component_label,
 )
-from triagebench.utils.reproducibility import get_git_commit, get_split_metadata  # noqa: E402
+from triagebench.utils.reproducibility import describe_machine, get_git_commit, get_split_metadata  # noqa: E402
 
 ARMS = {
     "arm2_naive": {"arm": "arm2_llm_base_naive_prompt", "prompt_fn": build_naive_prompt},
@@ -145,7 +144,7 @@ def main() -> None:
                 "primary_macro_f1_bootstrap_ci": primary_ci,
                 "full_micro_f1_bootstrap_ci": micro_ci,
                 "latency": {
-                    "environment": f"{platform.platform()} device=mps (Apple M5, local $0-cost run, mlx-lm)",
+                    "environment": f"{describe_machine()} device=mps (local $0-cost run, mlx-lm)",
                     "n_measurements": len(latencies_ms),
                     "p50_ms": round(pct(0.50), 1),
                     "p95_ms": round(pct(0.95), 1),

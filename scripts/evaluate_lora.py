@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import platform
 import sys
 import time
 from pathlib import Path
@@ -30,7 +29,7 @@ from triagebench.data.splitting import uniform_random_subset  # noqa: E402
 from triagebench.evaluation.long_tail_policy import evaluate_with_policy, primary_macro_f1_metric  # noqa: E402
 from triagebench.evaluation.metrics import bootstrap_ci, micro_f1_metric  # noqa: E402
 from triagebench.models.llm_prompting import build_engineered_prompt, match_component_label  # noqa: E402
-from triagebench.utils.reproducibility import get_git_commit, get_split_metadata  # noqa: E402
+from triagebench.utils.reproducibility import describe_machine, get_git_commit, get_split_metadata  # noqa: E402
 
 SPLITS = ["test_in_distribution", "test_temporal_shift"]
 
@@ -130,7 +129,7 @@ def main() -> None:
             "primary_macro_f1_bootstrap_ci": primary_ci,
             "full_micro_f1_bootstrap_ci": micro_ci,
             "latency": {
-                "environment": f"{platform.platform()} device=mps (Apple M5, local $0-cost run, mlx-lm QLoRA)",
+                "environment": f"{describe_machine()} device=mps (local $0-cost run, mlx-lm QLoRA)",
                 "n_measurements": len(latencies_ms),
                 "p50_ms": round(pct(0.50), 1),
                 "p95_ms": round(pct(0.95), 1),
