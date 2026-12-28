@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="TriageBench mark: one report routed to one of several components">
+  <rect width="160" height="160" rx="36" fill="#11203a"/>
+  <g fill="none" stroke-width="7" stroke-linecap="round">
+    <path d="M44 80C78 80 78 38 112 38" stroke="#3d5478"/>
+    <path d="M44 80C78 80 78 122 112 122" stroke="#3d5478"/>
+    <path d="M44 80H112" stroke="#519ced"/>
+  </g>
+  <circle cx="40" cy="80" r="14" fill="#ffffff"/>
+  <rect x="106" y="26" width="24" height="24" rx="7" fill="#3d5478"/>
+  <rect x="106" y="110" width="24" height="24" rx="7" fill="#3d5478"/>
+  <rect x="103" y="65" width="30" height="30" rx="8" fill="#f47230"/>
+</svg>
