@@ -33,26 +33,25 @@ writes the split to `reports/results/splits/platform_splits.json`. It should
 contain 72,736 training, 15,585 validation, 15,585 in-distribution test and
 18,590 temporal-shift test issues.
 
-### Known issue: sample and full-archive downloads
-
-`make inspect-sample` and `make download-full` currently fail with
-`KeyError: 'download'`. The download script looks for that section under
-`dataset` in `configs/dataset.yaml`, but it is a top-level section. This does not
-affect `make inspect-full`.
-
-To check the small sample, download it directly:
+### Check the small sample first
 
 ```bash
-mkdir -p data/raw
-curl -L -o data/raw/sample_data.csv \
-    https://zenodo.org/api/records/15348468/files/sample_data.csv/content
-md5sum data/raw/sample_data.csv    # on macOS: md5 data/raw/sample_data.csv
-uv run python scripts/inspect_phase1.py \
-    --input data/raw/sample_data.csv --output /tmp/phase1_sample.json
+make inspect-sample
 ```
 
-The checksum should be `d6ec742ed9e97a9e63acffbb54257d5c`. The sample contains
-only issues from Eclipse CDT, so it checks parsing and nothing about Platform.
+This downloads the 2.9 MB upstream sample, verifies its checksum and writes
+`reports/phase1_sample.json`. The sample contains only issues from Eclipse CDT,
+so it checks parsing and nothing about Platform.
+
+### If range requests are not available
+
+`make download-full` downloads the whole 17.2 GB archive and verifies it.
+Extract the Platform file from it with:
+
+```bash
+uv run python scripts/prepare_data.py extract-platform \
+    --local-archive data/raw/Eclipse_dataset.zip --output data/raw/platform_full.csv
+```
 
 ## 2. Run the model arms
 
@@ -99,8 +98,10 @@ uv run python scripts/error_analysis_arm4.py \
 
 ## What has been checked
 
-On 2026-12-28 the installation, tests, lint, aggregation, cost table and plot
-commands were run on Linux with Python 3.13. The regenerated JSON matched the
-committed files exactly. The dataset download, model training and Apple-only
-steps were not rerun; their results come from the original runs in the
-[experiment log](EXPERIMENT_LOG.md).
+On 2026-12-28 a GitHub Linux runner downloaded the Platform issues, rebuilt
+identical splits and reran Arm 0. Every accuracy figure was within 0.003 of the
+published one. The tests, aggregation, cost table and plots were also run on
+Linux. [Engineering](ENGINEERING.md#2-arm-0-from-the-raw-dataset) has the figures.
+
+Arms 1 to 4 and `make download-full` were not rerun. The results of those arms
+come from the original runs in the [experiment log](EXPERIMENT_LOG.md).

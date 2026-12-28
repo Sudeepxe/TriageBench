@@ -21,6 +21,7 @@ dev = [
   "pytest-cov>=5.0",
   "ruff>=0.6",
   "mypy>=1.10",
+  "types-requests>=2.32",
 ]
 encoder = [
   "torch>=2.3",
@@ -32,6 +33,12 @@ llm = [
   "peft>=0.12",
   "bitsandbytes>=0.43; platform_system == 'Linux'",
   "mlx-lm; platform_system == 'Darwin'",
+]
+# MLX's CPU build, only for running the LoRA tests on Linux. Arms 2 to 4
+# themselves need Apple Silicon and the "llm" extra.
+mlx-cpu = [
+  "mlx[cpu]; platform_system == 'Linux'",
+  "mlx-lm",
 ]
 plots = [
   "matplotlib>=3.9",
@@ -53,3 +60,14 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.mypy]
+files = ["src"]
+python_version = "3.11"
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["triagebench"]

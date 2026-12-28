@@ -22,11 +22,27 @@ DEFAULT_BUFFER_SIZE = 16 * 1024 * 1024  # 16MB per HTTP range request
 MAX_RETRIES = 8
 RETRY_BACKOFF_BASE_SECONDS = 2.0
 RETRY_BACKOFF_MAX_SECONDS = 60.0
+RETRY_AFTER_MAX_SECONDS = 300.0
 # Zenodo's file server has advertised a per-window request-count limit in
 # response headers (x-ratelimit-limit) and returns intermittent 504s under
 # sustained sequential range requests. A small inter-request pause costs
 # little against network-bound transfer time and measurably reduces retries.
 INTER_REQUEST_DELAY_SECONDS = 0.4
+
+
+def retry_wait_seconds(exc: requests.exceptions.RequestException, attempt: int) -> float:
+    """Seconds to wait before the next attempt: the server's Retry-After when
+    it sent one in seconds, otherwise exponential backoff.
+
+    Compares the response with None on purpose. A requests.Response is falsy
+    for every 4xx/5xx status, so a truthiness check would ignore Retry-After
+    on exactly the responses that carry it.
+    """
+    if exc.response is not None:
+        retry_after = exc.response.headers.get("Retry-After", "")
+        if retry_after.isdigit():
+            return min(float(retry_after), RETRY_AFTER_MAX_SECONDS)
+    return min(RETRY_BACKOFF_BASE_SECONDS * (2**attempt), RETRY_BACKOFF_MAX_SECONDS)
 
 
 class HTTPRangeFile:
@@ -94,10 +110,7 @@ class HTTPRangeFile:
                 return
             except requests.exceptions.RequestException as exc:
                 last_exc = exc
-                retry_after = getattr(exc, "response", None) and exc.response.headers.get("Retry-After")
-                wait = float(retry_after) if retry_after else min(
-                    RETRY_BACKOFF_BASE_SECONDS * (2 ** attempt), RETRY_BACKOFF_MAX_SECONDS
-                )
+                wait = retry_wait_seconds(exc, attempt)
                 print(f"  [retry {attempt + 1}/{MAX_RETRIES}] range GET failed ({exc}); retrying in {wait:.0f}s")
                 time.sleep(wait)
         raise last_exc  # type: ignore[misc]

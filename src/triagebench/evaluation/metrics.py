@@ -53,9 +53,9 @@ def classification_report(y_true: list[str], y_pred: list[str]) -> Classificatio
     confusion: dict[str, dict[str, int]] = {c: Counter() for c in classes}
     unknown_predicted: set[str] = set()
 
-    tp_by_class = Counter()
-    fp_by_class = Counter()
-    fn_by_class = Counter()
+    tp_by_class: Counter[str] = Counter()
+    fp_by_class: Counter[str] = Counter()
+    fn_by_class: Counter[str] = Counter()
 
     for true_label, pred_label in zip(y_true, y_pred, strict=True):
         confusion[true_label][pred_label] += 1

@@ -4,11 +4,9 @@ depends on (linear_to_lora_layers, forward+backward through a LoRA
 layer, saving trainable-parameter checkpoints) using a tiny synthetic
 mlx.nn.Linear rather than the real 1.5B Qwen2.5 model.
 
-MLX only runs on Apple Silicon (no Linux/CPU-only build), so this whole
-module is skipped when `mlx` isn't importable -- e.g. on the Linux CI
-runner, which never installs the optional "llm" extra (see pyproject.toml:
-mlx-lm is Darwin-only). This mirrors how tests/test_encoder_training_smoke.py
-skips its CUDA case.
+The whole module is skipped when `mlx` isn't importable. The "llm" extra
+installs it on Apple Silicon; the "mlx-cpu" extra installs MLX's CPU build,
+which is how CI runs these tests on Linux.
 """
 
 import importlib.util
@@ -17,7 +15,7 @@ import pytest
 
 mlx_available = importlib.util.find_spec("mlx") is not None and importlib.util.find_spec("mlx_lm") is not None
 
-pytestmark = pytest.mark.skipif(not mlx_available, reason="mlx/mlx-lm not installed (Apple Silicon only)")
+pytestmark = pytest.mark.skipif(not mlx_available, reason='needs the "llm" extra (Apple Silicon) or "mlx-cpu" (Linux)')
 
 if mlx_available:
     import mlx.core as mx

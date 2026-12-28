@@ -13,6 +13,7 @@ before any test-set evaluation, per the project's no-post-hoc-tuning rule.
 from __future__ import annotations
 
 import re
+from collections.abc import Set
 
 from triagebench.evaluation.long_tail_policy import ALL_CLASSES
 
@@ -54,7 +55,7 @@ def build_engineered_prompt(summary: str, description: str) -> str:
     return ENGINEERED_PROMPT_TEMPLATE.format(summary=summary, description=description[:1000])
 
 
-def match_component_label(generated_text: str, valid_labels: set[str] | None = None) -> str | None:
+def match_component_label(generated_text: str, valid_labels: Set[str] | None = None) -> str | None:
     """Extract a valid Component label from a model's free-text
     completion. Case-insensitive exact match against the full 21-class
     taxonomy (or a caller-provided subset); returns None if no valid
@@ -72,14 +73,14 @@ def match_component_label(generated_text: str, valid_labels: set[str] | None = N
     inside unrelated words (e.g. "Doc" inside "documentation" does not
     match) -- matching uses `\\bLABEL\\b` word-boundary regex, not `in`.
     """
-    valid_labels = valid_labels if valid_labels is not None else ALL_CLASSES
+    labels: Set[str] = valid_labels if valid_labels is not None else ALL_CLASSES
     text = generated_text.strip()
     if not text:
         return None
 
     # Exact match first (most common case: model replies with just the label).
     stripped = text.splitlines()[0].strip().strip(".:\"'")
-    for label in valid_labels:
+    for label in labels:
         if stripped.lower() == label.lower():
             return label
 
@@ -91,7 +92,7 @@ def match_component_label(generated_text: str, valid_labels: set[str] | None = N
     # English words ("documentation", "wanted", "provide") -- a plain
     # `in` check would false-positive-match those constantly. `\b...\b`
     # only matches the class name as a standalone token.
-    for label in sorted(valid_labels, key=len, reverse=True):
+    for label in sorted(labels, key=len, reverse=True):
         pattern = r"\b" + re.escape(label.lower()) + r"\b"
         if re.search(pattern, text.lower()):
             return label

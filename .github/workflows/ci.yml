@@ -6,26 +6,91 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Install exactly what uv.lock pins, then never change it mid-job.
+  UV_LOCKED: "1"
+
+# No GPU, dataset download, API key or cloud credential is needed here. The
+# tests run on synthetic data. benchmark.yml covers the real dataset.
 jobs:
-  test:
+  quality:
+    name: Lint, types and committed results
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v3
-
-      - name: Set up Python
-        run: uv python install 3.12
-
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          python-version: "3.12"
       - name: Install dependencies
-        run: uv pip install --system -e ".[dev]"
-
+        run: uv sync --extra dev --extra plots
       - name: Lint
-        run: ruff check src tests scripts
+        run: uv run --no-sync ruff check src tests scripts
+      - name: Type check
+        run: uv run --no-sync mypy
+      - name: Rebuild and rescore the committed results
+        run: uv run --no-sync python scripts/verify_reproduction.py artifacts
+      - name: Draw every plot from the committed results
+        run: uv run --no-sync python scripts/generate_plots.py --output-dir "$RUNNER_TEMP/plots"
 
-      - name: Unit tests
-        run: pytest -q --cov=triagebench --cov-report=term-missing
+  test:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          python-version: ${{ matrix.python }}
+          # The PyTorch wheels would fill the repository's cache allowance.
+          enable-cache: false
+      - name: Install 7z, which the archive tests need
+        run: |
+          command -v 7z || { sudo apt-get update && sudo apt-get install -y 7zip; }
+          command -v 7z
+      - name: Install dependencies
+        run: uv sync --extra dev --extra encoder
+      - name: Tests with coverage
+        run: uv run --no-sync pytest -q -rs --cov --cov-report=term-missing --cov-fail-under=90
 
-    # No GPU, no dataset download, no API keys/cloud credentials required.
-    # Tests run entirely against tests/fixtures/ synthetic data.
+  test-mlx:
+    # MLX's CPU build. GitHub's shared Apple Silicon runners were unavailable
+    # when this was written, and the tests do not depend on the backend.
+    name: MLX tests (CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: uv sync --extra dev --extra mlx-cpu
+      # These tests skip themselves when MLX is missing. Importing it first
+      # turns a broken install into a failure instead of a silent skip.
+      - name: LoRA tests
+        run: |
+          uv run --no-sync python -c "import mlx.core, mlx_lm"
+          uv run --no-sync pytest -q -rs tests/test_lora_smoke.py tests/test_lora_arm.py tests/test_llm_prompting.py
+      - name: Arm 2 to 4 scripts load
+        run: |
+          for script in evaluate_llm train_lora evaluate_lora error_analysis_arm4; do
+            uv run --no-sync python "scripts/$script.py" --help > /dev/null
+          done

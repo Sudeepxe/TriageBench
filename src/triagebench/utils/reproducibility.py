@@ -6,6 +6,8 @@ shape rather than each script inventing its own subset.
 
 from __future__ import annotations
 
+import os
+import platform
 import subprocess
 from pathlib import Path
 
@@ -41,3 +43,36 @@ def get_split_metadata(splits_path: str | Path) -> dict:
         "split_seed": data.get("split_seed"),
         "counts": data.get("counts"),
     }
+
+
+def _cpu_name() -> str:
+    """Marketing name of the CPU, e.g. "Apple M5", or the architecture when
+    the operating system does not report one."""
+    if platform.system() == "Darwin":
+        try:
+            name = subprocess.run(
+                ["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True, check=True, timeout=5
+            ).stdout.strip()
+            if name:
+                return name
+        except (OSError, subprocess.SubprocessError):
+            pass
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return platform.machine() or "unknown CPU"
+
+
+def describe_machine() -> str:
+    """The machine this process is actually running on. Every latency or
+    memory figure must be stored next to this, never next to a hardcoded
+    machine name, or a rerun elsewhere is attributed to the wrong hardware."""
+    try:
+        memory_gb = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1024**3
+        memory = f"{memory_gb:.0f} GB memory"
+    except (AttributeError, OSError, ValueError):
+        memory = "memory unknown"
+    return f"{_cpu_name()}, {os.cpu_count()} CPUs, {memory}, {platform.platform()}"

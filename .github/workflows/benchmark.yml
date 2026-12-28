@@ -1,0 +1,69 @@
+name: Benchmark reproduction
+
+# Rebuilds Arm 0 (TF-IDF + logistic regression) from the public dataset and
+# compares it with the published run. It downloads about 8 GB from Zenodo, so
+# it runs on request only: from the Actions tab, or when a maintainer adds the
+# "benchmark" label to a pull request.
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmark-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  arm0:
+    name: Arm 0 from the raw dataset
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'benchmark'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      UV_LOCKED: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          python-version: "3.12"
+      - name: Make room for the 8 GB download and the 15 GB CSV
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          free_gb=$(df --output=avail -BG . | tail -1 | tr -dc 0-9)
+          echo "Free disk: ${free_gb} GB"
+          test "$free_gb" -ge 28
+          command -v 7z || { sudo apt-get update && sudo apt-get install -y 7zip; }
+      - name: Install dependencies
+        run: uv sync
+      - name: Check parsing on the upstream sample
+        run: |
+          make inspect-sample
+          git diff --exit-code -- reports/phase1_sample.json
+      - name: Download the Platform issues and measure them
+        run: |
+          make inspect-full
+          git diff --exit-code -- reports/phase1_platform.json
+      - name: Prepare the model-ready data
+        run: |
+          uv run python scripts/prepare_model_data.py \
+            --input data/raw/platform_full.csv \
+            --output data/processed/platform_model_ready.jsonl \
+            --headroom-report outputs/benchmark/headroom_gate.json
+          rm data/raw/platform_full.csv
+      - name: Rebuild the splits, train Arm 0 and compare
+        run: make benchmark-arm0 BENCHMARK_FLAGS='--markdown "$(GITHUB_STEP_SUMMARY)"'
+      # Metrics and issue ids only. The dataset text is never uploaded.
+      - name: Keep the rerun's results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: arm0-reproduction
+          path: outputs/benchmark/
+          if-no-files-found: ignore
+          retention-days: 90

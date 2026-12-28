@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import platform
 import sys
 import time
 from argparse import Namespace
@@ -46,7 +45,7 @@ from triagebench.models.lora_arm import (  # noqa: E402
     compute_iters,
     write_jsonl,
 )
-from triagebench.utils.reproducibility import get_git_commit, get_split_metadata  # noqa: E402
+from triagebench.utils.reproducibility import describe_machine, get_git_commit, get_split_metadata  # noqa: E402
 
 VAL_SUBSET_SIZE = 200  # for training-time monitoring only, not used for any tuning decision
 
@@ -153,7 +152,7 @@ def run_one(regime_label: str, n_per_class: int | None, seed: int, args, rows, s
         "train_seconds": round(train_seconds, 1),
         "peak_memory_gb": round(peak_memory_gb, 3),
         "adapter_path": str(adapter_path),
-        "hardware": f"{platform.platform()} device=mps (Apple M5, local $0-cost run, mlx-lm QLoRA)",
+        "hardware": f"{describe_machine()} device=mps (local $0-cost run, mlx-lm QLoRA)",
         "git_commit": get_git_commit(),
         "split": get_split_metadata(args.splits),
     }

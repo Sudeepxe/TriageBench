@@ -22,8 +22,13 @@ import sys
 from pathlib import Path
 
 import pytest
-import torch
-from transformers import (
+
+# The "encoder" extra is optional, so `make setup && make test` must still
+# collect. CI installs the extra, so this module always runs there.
+torch = pytest.importorskip("torch", reason='needs the "encoder" extra')
+pytest.importorskip("transformers", reason='needs the "encoder" extra')
+
+from transformers import (  # noqa: E402
     BertConfig,
     BertForSequenceClassification,
     BertTokenizerFast,

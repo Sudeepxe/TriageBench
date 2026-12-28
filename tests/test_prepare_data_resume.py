@@ -268,3 +268,42 @@ def test_build_cd_record_and_eocd_are_internally_consistent_offsets():
     assert tail[:4] == b"PK\x06\x06"
     z64_offset = struct.unpack("<Q", tail[48:56])[0]
     assert z64_offset == 123
+
+
+@pytest.mark.skipif(not HAS_7Z, reason="7z not installed")
+def test_local_deflate64_archive_is_extracted_with_7z(tmp_path):
+    """--local-archive used Python's zipfile, which cannot read Deflate64
+    (ZIP method 9), the method the real archive uses, so the documented
+    `make download-full` fallback could never be extracted."""
+    member = "Eclipse/P_Platform/Platform_dataset_issues.csv"
+    content = b"id,summary\n" + b"1,toolbar\n" * 20000
+    source = tmp_path / "src" / member
+    source.parent.mkdir(parents=True)
+    source.write_bytes(content)
+    archive = tmp_path / "local.zip"
+    subprocess.run(
+        ["7z", "a", "-tzip", "-mm=Deflate64", str(archive), "Eclipse"],
+        cwd=tmp_path / "src", check=True, capture_output=True,
+    )
+    with zipfile.ZipFile(archive) as zf:
+        assert zf.getinfo(member).compress_type == prepare_data.ZIP_DEFLATE64
+
+    dest = tmp_path / "out" / "platform.csv"
+    prepare_data.cmd_extract_platform(
+        prepare_data.argparse.Namespace(member=member, output=str(dest), local_archive=str(archive))
+    )
+    assert dest.read_bytes() == content
+    assert archive.exists()
+    assert list(dest.parent.iterdir()) == [dest]
+
+
+@pytest.mark.skipif(not HAS_7Z, reason="7z not installed")
+def test_7z_extraction_rejects_a_wrong_size_and_keeps_the_archive(tmp_path):
+    archive = tmp_path / "a.zip"
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.writestr("m.csv", b"abc")
+    dest = tmp_path / "out" / "m.csv"
+    with pytest.raises(SystemExit):
+        prepare_data.extract_member_with_7z(archive, "m.csv", dest, expected_size=4)
+    assert archive.exists()
+    assert not dest.exists()

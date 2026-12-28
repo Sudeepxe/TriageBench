@@ -232,9 +232,5 @@ make inspect-full      # streams only the Platform entry (~8GB), never the
                         # other 8 projects or the full 17.2GB archive
 ```
 
-`make inspect-sample` currently fails with a configuration error; see
-[REPRODUCING.md](REPRODUCING.md#known-issue-sample-and-full-archive-downloads)
-for a workaround.
-
 See `configs/dataset.yaml` for the exact pin and `scripts/prepare_data.py`
 for the extraction method.

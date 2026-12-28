@@ -53,6 +53,22 @@ def download(url: str, dest: Path) -> None:
     tmp.rename(dest)
 
 
+def resolve_target(cfg: dict, which: str) -> tuple[dict, Path, str]:
+    """Return (file pin, local destination, download URL) for one pinned file.
+
+    `download` is a top-level section of configs/dataset.yaml, a sibling of
+    `dataset`, not a child of it.
+    """
+    file_cfg = cfg["dataset"]["files"][which]
+    if which == "readme":
+        dest = REPO_ROOT / "data" / "raw" / "upstream_README.md"
+    else:
+        path_key = {"sample": "sample_csv", "full_archive": "full_archive"}[which]
+        dest = REPO_ROOT / cfg["download"]["local_paths"][path_key]
+    record_id = cfg["dataset"]["concept_doi"].split(".")[-1]
+    return file_cfg, dest, f"{API_BASE}/{record_id}/files/{file_cfg['filename']}/content"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("which", choices=["sample", "full_archive", "readme"])
@@ -63,18 +79,9 @@ def main() -> None:
     args = ap.parse_args()
 
     cfg = load_config()
-    concept_record_id = cfg["dataset"]["concept_doi"].split(".")[-1]
-    file_cfg = cfg["dataset"]["files"][args.which]
+    file_cfg, dest, url = resolve_target(cfg, args.which)
     expected_md5 = file_cfg["md5"]
     filename = file_cfg["filename"]
-
-    local_paths = cfg["dataset"]["download"]["local_paths"] if args.which != "readme" else {}
-    if args.which == "sample":
-        dest = REPO_ROOT / local_paths["sample_csv"]
-    elif args.which == "full_archive":
-        dest = REPO_ROOT / local_paths["full_archive"]
-    else:
-        dest = REPO_ROOT / "data" / "raw" / "upstream_README.md"
 
     if dest.exists() and not args.force:
         actual = md5sum(dest)
@@ -83,7 +90,6 @@ def main() -> None:
             return
         print(f"WARNING: {dest} exists but MD5 mismatch (got {actual}, expected {expected_md5}). Re-downloading.")
 
-    url = f"{API_BASE}/{concept_record_id}/files/{filename}/content"
     print(f"Downloading {filename} ({file_cfg['size_bytes'] / 1e9:.3f} GB expected) from {url}")
     download(url, dest)
 
