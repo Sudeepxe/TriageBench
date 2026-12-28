@@ -25,7 +25,10 @@ SOFTWARE.
 NOTE ON SCOPE: This MIT license covers the source code, configuration, and
 documentation in this repository ONLY. It does NOT apply to the Eclipse
 Issue Report Dataset (Zenodo DOI 10.5281/zenodo.15348468), which is licensed
-CC-BY-SA-4.0 by its original authors and is not redistributed in this repo.
+CC-BY-SA-4.0 by its original authors and is not redistributed in this repo,
+apart from the short sample issues in demo/site/model/samples.json and
+demo/tests/parity.json. Those excerpts and the other files in demo/site/model/,
+which were trained on or measured from the dataset, are CC-BY-SA-4.0.
 Any derived dataset artifacts produced by scripts/prepare_data.py inherit
 the CC-BY-SA-4.0 share-alike obligations of the upstream data, regardless of
 this repository's code license. See docs/DATASET_CARD.md.

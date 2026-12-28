@@ -1,0 +1,927 @@
+{
+  "test_in_distribution": {
+    "n": 15585,
+    "primary_macro_f1": 0.6266353708933575,
+    "full_micro_f1": 0.7402630734680783,
+    "primary_macro_f1_bootstrap_ci": {
+      "point_estimate": 0.6266353708933575,
+      "ci_low": 0.5903132911245186,
+      "ci_high": 0.6532318614897508,
+      "n_resamples": 1000,
+      "confidence": 0.95
+    },
+    "full_micro_f1_bootstrap_ci": {
+      "point_estimate": 0.7402630734680783,
+      "ci_low": 0.7327558549887713,
+      "ci_high": 0.747962784728906,
+      "n_resamples": 1000,
+      "confidence": 0.95
+    },
+    "per_class": {
+      "Ant": {
+        "precision": 0.8640132669983416,
+        "recall": 0.8309409888357256,
+        "f1": 0.8471544715447153,
+        "support": 627
+      },
+      "CVS": {
+        "precision": 0.5421686746987951,
+        "recall": 0.5648535564853556,
+        "f1": 0.5532786885245902,
+        "support": 478
+      },
+      "Compare": {
+        "precision": 0.711038961038961,
+        "recall": 0.7849462365591398,
+        "f1": 0.7461669505962522,
+        "support": 279
+      },
+      "Debug": {
+        "precision": 0.7954070981210856,
+        "recall": 0.8211206896551724,
+        "f1": 0.8080593849416754,
+        "support": 928
+      },
+      "Doc": {
+        "precision": 0.4110429447852761,
+        "recall": 0.5075757575757576,
+        "f1": 0.45423728813559316,
+        "support": 132
+      },
+      "IDE": {
+        "precision": 0.25,
+        "recall": 0.37037037037037035,
+        "f1": 0.29850746268656714,
+        "support": 351
+      },
+      "Incubator": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "PMC": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "support": 4
+      },
+      "Releng": {
+        "precision": 0.7266081871345029,
+        "recall": 0.8003220611916264,
+        "f1": 0.7616858237547893,
+        "support": 621
+      },
+      "Resources": {
+        "precision": 0.5668859649122807,
+        "recall": 0.6847682119205298,
+        "f1": 0.6202759448110379,
+        "support": 755
+      },
+      "Runtime": {
+        "precision": 0.4416135881104034,
+        "recall": 0.5488126649076517,
+        "f1": 0.4894117647058823,
+        "support": 379
+      },
+      "SWT": {
+        "precision": 0.8374091209517515,
+        "recall": 0.8093260938997126,
+        "f1": 0.8231281468247523,
+        "support": 3131
+      },
+      "Scripting": {
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "support": 12
+      },
+      "Search": {
+        "precision": 0.6757990867579908,
+        "recall": 0.8,
+        "f1": 0.7326732673267328,
+        "support": 185
+      },
+      "Team": {
+        "precision": 0.6950354609929078,
+        "recall": 0.667964946445959,
+        "f1": 0.6812313803376365,
+        "support": 1027
+      },
+      "Text": {
+        "precision": 0.5874840357598978,
+        "recall": 0.7419354838709677,
+        "f1": 0.6557377049180328,
+        "support": 620
+      },
+      "UI": {
+        "precision": 0.8465239355304306,
+        "recall": 0.7273666804464655,
+        "f1": 0.7824346859366313,
+        "support": 4838
+      },
+      "Update  (deprecated - use Eclipse>Equinox>p2)": {
+        "precision": 0.7996031746031746,
+        "recall": 0.8207739307535642,
+        "f1": 0.8100502512562815,
+        "support": 491
+      },
+      "User Assistance": {
+        "precision": 0.7831978319783198,
+        "recall": 0.82689556509299,
+        "f1": 0.8044537230340989,
+        "support": 699
+      },
+      "WebDAV": {
+        "precision": 0.3157894736842105,
+        "recall": 0.42857142857142855,
+        "f1": 0.36363636363636365,
+        "support": 14
+      },
+      "Website": {
+        "precision": 0.18181818181818182,
+        "recall": 0.3076923076923077,
+        "f1": 0.2285714285714286,
+        "support": 13
+      }
+    },
+    "confusion_matrix": {
+      "Ant": {
+        "UI": 17,
+        "Debug": 31,
+        "Ant": 521,
+        "Runtime": 7,
+        "Doc": 7,
+        "Resources": 14,
+        "Text": 11,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 1,
+        "SWT": 4,
+        "Releng": 4,
+        "IDE": 6,
+        "User Assistance": 1,
+        "Website": 2,
+        "Scripting": 1
+      },
+      "CVS": {
+        "CVS": 270,
+        "Team": 150,
+        "Compare": 13,
+        "SWT": 3,
+        "Ant": 1,
+        "Resources": 10,
+        "Text": 5,
+        "Website": 3,
+        "Releng": 2,
+        "Runtime": 4,
+        "IDE": 4,
+        "Search": 1,
+        "UI": 4,
+        "Debug": 7,
+        "Doc": 1
+      },
+      "Compare": {
+        "Compare": 219,
+        "Team": 18,
+        "CVS": 11,
+        "UI": 9,
+        "SWT": 6,
+        "Text": 6,
+        "Resources": 4,
+        "Releng": 1,
+        "User Assistance": 1,
+        "Doc": 1,
+        "IDE": 1,
+        "Ant": 2
+      },
+      "Debug": {
+        "Debug": 762,
+        "Doc": 5,
+        "Text": 12,
+        "User Assistance": 6,
+        "Search": 3,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 3,
+        "UI": 44,
+        "SWT": 24,
+        "Team": 5,
+        "Ant": 15,
+        "Compare": 2,
+        "Runtime": 13,
+        "Resources": 17,
+        "Releng": 6,
+        "IDE": 7,
+        "CVS": 2,
+        "Website": 2
+      },
+      "Doc": {
+        "UI": 13,
+        "Doc": 67,
+        "Ant": 2,
+        "User Assistance": 13,
+        "Releng": 15,
+        "IDE": 3,
+        "Search": 1,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 3,
+        "Resources": 4,
+        "CVS": 1,
+        "PMC": 1,
+        "Compare": 2,
+        "Team": 2,
+        "Debug": 2,
+        "WebDAV": 1,
+        "SWT": 2
+      },
+      "IDE": {
+        "Ant": 4,
+        "IDE": 130,
+        "UI": 103,
+        "Resources": 27,
+        "Text": 11,
+        "Scripting": 1,
+        "Runtime": 12,
+        "SWT": 29,
+        "Releng": 5,
+        "Debug": 6,
+        "User Assistance": 6,
+        "Team": 6,
+        "CVS": 1,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 3,
+        "Compare": 1,
+        "Doc": 1,
+        "Website": 4,
+        "Search": 1
+      },
+      "Incubator": {
+        "Releng": 1
+      },
+      "PMC": {
+        "SWT": 1,
+        "PMC": 2,
+        "Releng": 1
+      },
+      "Releng": {
+        "Releng": 497,
+        "Runtime": 19,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 16,
+        "UI": 17,
+        "Debug": 2,
+        "SWT": 15,
+        "Website": 1,
+        "Resources": 11,
+        "Ant": 14,
+        "Team": 7,
+        "IDE": 3,
+        "User Assistance": 4,
+        "Doc": 4,
+        "CVS": 3,
+        "Text": 2,
+        "WebDAV": 1,
+        "Compare": 4,
+        "PMC": 1
+      },
+      "Resources": {
+        "Runtime": 65,
+        "Ant": 13,
+        "Resources": 517,
+        "SWT": 12,
+        "IDE": 20,
+        "Doc": 3,
+        "Team": 21,
+        "Releng": 6,
+        "Debug": 10,
+        "Search": 2,
+        "UI": 45,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 19,
+        "Text": 6,
+        "CVS": 9,
+        "Compare": 4,
+        "WebDAV": 1,
+        "Scripting": 1,
+        "User Assistance": 1
+      },
+      "Runtime": {
+        "Runtime": 208,
+        "Resources": 56,
+        "SWT": 15,
+        "Text": 7,
+        "UI": 27,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 8,
+        "User Assistance": 6,
+        "Releng": 15,
+        "IDE": 13,
+        "Team": 8,
+        "Search": 2,
+        "WebDAV": 1,
+        "Debug": 8,
+        "CVS": 1,
+        "Doc": 2,
+        "Ant": 1,
+        "Compare": 1
+      },
+      "SWT": {
+        "SWT": 2534,
+        "UI": 228,
+        "Text": 102,
+        "IDE": 57,
+        "Debug": 38,
+        "Resources": 21,
+        "Releng": 29,
+        "Team": 9,
+        "CVS": 7,
+        "Runtime": 31,
+        "User Assistance": 32,
+        "Ant": 7,
+        "Doc": 7,
+        "Search": 11,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 10,
+        "Compare": 7,
+        "Website": 1
+      },
+      "Scripting": {
+        "Scripting": 6,
+        "Resources": 2,
+        "UI": 1,
+        "Text": 1,
+        "IDE": 2
+      },
+      "Search": {
+        "Search": 148,
+        "Text": 8,
+        "UI": 8,
+        "CVS": 1,
+        "Team": 2,
+        "SWT": 4,
+        "Resources": 6,
+        "IDE": 1,
+        "Compare": 1,
+        "Website": 1,
+        "Debug": 1,
+        "Doc": 1,
+        "User Assistance": 2,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 1
+      },
+      "Team": {
+        "Team": 686,
+        "CVS": 163,
+        "UI": 37,
+        "Compare": 35,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 4,
+        "Resources": 34,
+        "Debug": 3,
+        "Runtime": 4,
+        "SWT": 20,
+        "Doc": 5,
+        "Search": 3,
+        "WebDAV": 8,
+        "Text": 10,
+        "User Assistance": 2,
+        "Releng": 10,
+        "IDE": 3
+      },
+      "Text": {
+        "Text": 460,
+        "SWT": 41,
+        "Search": 9,
+        "UI": 41,
+        "Resources": 16,
+        "IDE": 19,
+        "Compare": 3,
+        "Doc": 6,
+        "Runtime": 4,
+        "Team": 4,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 3,
+        "Debug": 6,
+        "Releng": 3,
+        "Ant": 3,
+        "CVS": 1,
+        "User Assistance": 1
+      },
+      "UI": {
+        "Search": 30,
+        "UI": 3519,
+        "IDE": 241,
+        "Runtime": 82,
+        "SWT": 282,
+        "User Assistance": 81,
+        "Text": 136,
+        "Team": 57,
+        "Resources": 152,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 28,
+        "Releng": 53,
+        "CVS": 26,
+        "Compare": 16,
+        "Debug": 78,
+        "Doc": 35,
+        "Ant": 18,
+        "Website": 3,
+        "WebDAV": 1
+      },
+      "Update  (deprecated - use Eclipse>Equinox>p2)": {
+        "Resources": 17,
+        "Releng": 17,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 403,
+        "Runtime": 15,
+        "Text": 4,
+        "Team": 2,
+        "SWT": 6,
+        "User Assistance": 4,
+        "UI": 13,
+        "Search": 2,
+        "CVS": 2,
+        "IDE": 2,
+        "Debug": 2,
+        "Ant": 1,
+        "Doc": 1
+      },
+      "User Assistance": {
+        "User Assistance": 578,
+        "Doc": 16,
+        "Releng": 13,
+        "SWT": 27,
+        "UI": 30,
+        "IDE": 7,
+        "Search": 6,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 2,
+        "Resources": 4,
+        "Text": 2,
+        "Runtime": 7,
+        "Team": 3,
+        "Website": 1,
+        "Ant": 1,
+        "Debug": 2
+      },
+      "WebDAV": {
+        "WebDAV": 6,
+        "Team": 7,
+        "Releng": 1
+      },
+      "Website": {
+        "UI": 1,
+        "Releng": 5,
+        "Website": 4,
+        "Doc": 1,
+        "IDE": 1,
+        "SWT": 1
+      }
+    },
+    "n_same_as_unrounded_model": 15585
+  },
+  "test_temporal_shift": {
+    "n": 18590,
+    "primary_macro_f1": 0.4268375665955151,
+    "full_micro_f1": 0.6129639591178053,
+    "primary_macro_f1_bootstrap_ci": {
+      "point_estimate": 0.4268375665955151,
+      "ci_low": 0.41484337978602953,
+      "ci_high": 0.46086307159136414,
+      "n_resamples": 1000,
+      "confidence": 0.95
+    },
+    "full_micro_f1_bootstrap_ci": {
+      "point_estimate": 0.6129639591178053,
+      "ci_low": 0.6058095750403443,
+      "ci_high": 0.6197417966648736,
+      "n_resamples": 1000,
+      "confidence": 0.95
+    },
+    "per_class": {
+      "Ant": {
+        "precision": 0.48717948717948717,
+        "recall": 0.6368715083798883,
+        "f1": 0.5520581113801454,
+        "support": 179
+      },
+      "CVS": {
+        "precision": 0.3055555555555556,
+        "recall": 0.4489795918367347,
+        "f1": 0.3636363636363636,
+        "support": 49
+      },
+      "Compare": {
+        "precision": 0.5113636363636364,
+        "recall": 0.7086614173228346,
+        "f1": 0.594059405940594,
+        "support": 127
+      },
+      "Debug": {
+        "precision": 0.5876777251184834,
+        "recall": 0.7304860088365243,
+        "f1": 0.6513460275771503,
+        "support": 679
+      },
+      "Doc": {
+        "precision": 0.42021276595744683,
+        "recall": 0.33760683760683763,
+        "f1": 0.37440758293838866,
+        "support": 234
+      },
+      "IDE": {
+        "precision": 0.4013657056145675,
+        "recall": 0.27580813347236705,
+        "f1": 0.326946847960445,
+        "support": 1918
+      },
+      "Incubator": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4
+      },
+      "PMC": {
+        "precision": 0.6842105263157895,
+        "recall": 0.19402985074626866,
+        "f1": 0.3023255813953488,
+        "support": 67
+      },
+      "Releng": {
+        "precision": 0.7127091491634033,
+        "recall": 0.8056338028169014,
+        "f1": 0.7563279183981866,
+        "support": 2485
+      },
+      "Resources": {
+        "precision": 0.33626097867001253,
+        "recall": 0.6568627450980392,
+        "f1": 0.4448132780082988,
+        "support": 408
+      },
+      "Runtime": {
+        "precision": 0.3173076923076923,
+        "recall": 0.473967684021544,
+        "f1": 0.38012958963282933,
+        "support": 557
+      },
+      "SWT": {
+        "precision": 0.7614595210946408,
+        "recall": 0.7561141304347826,
+        "f1": 0.7587774116577662,
+        "support": 4416
+      },
+      "Scripting": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 19
+      },
+      "Search": {
+        "precision": 0.35918367346938773,
+        "recall": 0.8,
+        "f1": 0.4957746478873239,
+        "support": 110
+      },
+      "Team": {
+        "precision": 0.26174496644295303,
+        "recall": 0.43333333333333335,
+        "f1": 0.32635983263598334,
+        "support": 180
+      },
+      "Text": {
+        "precision": 0.5051124744376279,
+        "recall": 0.5221987315010571,
+        "f1": 0.5135135135135136,
+        "support": 946
+      },
+      "UI": {
+        "precision": 0.7219554779572239,
+        "recall": 0.5815752461322081,
+        "f1": 0.6442064264849076,
+        "support": 5688
+      },
+      "User Assistance": {
+        "precision": 0.455188679245283,
+        "recall": 0.4584323040380047,
+        "f1": 0.4568047337278106,
+        "support": 421
+      },
+      "WebDAV": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "Website": {
+        "precision": 0.1592920353982301,
+        "recall": 0.17647058823529413,
+        "f1": 0.1674418604651163,
+        "support": 102
+      }
+    },
+    "confusion_matrix": {
+      "Ant": {
+        "Ant": 114,
+        "Website": 16,
+        "Releng": 12,
+        "PMC": 1,
+        "UI": 4,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 1,
+        "Debug": 5,
+        "Compare": 1,
+        "Team": 4,
+        "SWT": 7,
+        "Resources": 3,
+        "Runtime": 4,
+        "IDE": 6,
+        "Doc": 1
+      },
+      "CVS": {
+        "CVS": 22,
+        "Releng": 4,
+        "User Assistance": 1,
+        "Team": 10,
+        "SWT": 5,
+        "IDE": 3,
+        "Website": 2,
+        "WebDAV": 1,
+        "Resources": 1
+      },
+      "Compare": {
+        "Compare": 90,
+        "Website": 1,
+        "UI": 9,
+        "Text": 3,
+        "IDE": 3,
+        "Runtime": 1,
+        "Resources": 1,
+        "Team": 10,
+        "Debug": 1,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 1,
+        "CVS": 1,
+        "SWT": 6
+      },
+      "Debug": {
+        "Resources": 19,
+        "Debug": 496,
+        "Ant": 13,
+        "IDE": 25,
+        "Releng": 14,
+        "UI": 34,
+        "SWT": 19,
+        "Text": 14,
+        "Runtime": 15,
+        "Website": 5,
+        "Team": 16,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 4,
+        "Search": 2,
+        "Compare": 1,
+        "User Assistance": 1,
+        "CVS": 1
+      },
+      "Doc": {
+        "Doc": 79,
+        "Resources": 3,
+        "UI": 18,
+        "User Assistance": 31,
+        "Releng": 39,
+        "IDE": 4,
+        "CVS": 3,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 18,
+        "Team": 4,
+        "Compare": 1,
+        "Debug": 5,
+        "Text": 6,
+        "Website": 3,
+        "SWT": 9,
+        "Runtime": 9,
+        "PMC": 1,
+        "Ant": 1
+      },
+      "IDE": {
+        "SWT": 200,
+        "Debug": 80,
+        "IDE": 529,
+        "Runtime": 157,
+        "UI": 430,
+        "Text": 98,
+        "Website": 25,
+        "Team": 29,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 73,
+        "Ant": 24,
+        "Search": 26,
+        "Resources": 125,
+        "Releng": 89,
+        "User Assistance": 22,
+        "Doc": 5,
+        "Compare": 1,
+        "CVS": 4,
+        "WebDAV": 1
+      },
+      "Incubator": {
+        "IDE": 2,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 1,
+        "Website": 1
+      },
+      "PMC": {
+        "PMC": 13,
+        "Releng": 19,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 5,
+        "Runtime": 3,
+        "Doc": 6,
+        "Website": 4,
+        "SWT": 2,
+        "Resources": 4,
+        "UI": 6,
+        "Team": 1,
+        "Text": 2,
+        "Debug": 1,
+        "IDE": 1
+      },
+      "Releng": {
+        "Releng": 2002,
+        "UI": 70,
+        "Team": 45,
+        "Debug": 12,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 40,
+        "Ant": 12,
+        "SWT": 66,
+        "Runtime": 67,
+        "Text": 13,
+        "User Assistance": 7,
+        "Resources": 56,
+        "Website": 19,
+        "Compare": 4,
+        "IDE": 19,
+        "Doc": 28,
+        "CVS": 12,
+        "WebDAV": 7,
+        "Search": 1,
+        "Scripting": 4,
+        "PMC": 1
+      },
+      "Resources": {
+        "UI": 30,
+        "Resources": 268,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 2,
+        "Runtime": 30,
+        "Search": 6,
+        "Team": 3,
+        "Releng": 17,
+        "IDE": 26,
+        "Debug": 8,
+        "Doc": 2,
+        "Text": 8,
+        "Compare": 3,
+        "SWT": 2,
+        "Ant": 3
+      },
+      "Runtime": {
+        "UI": 59,
+        "Runtime": 264,
+        "Compare": 3,
+        "Text": 10,
+        "SWT": 25,
+        "Search": 2,
+        "Resources": 47,
+        "Releng": 48,
+        "IDE": 38,
+        "Debug": 19,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 18,
+        "Team": 9,
+        "PMC": 1,
+        "Ant": 4,
+        "User Assistance": 8,
+        "Doc": 1,
+        "CVS": 1
+      },
+      "SWT": {
+        "SWT": 3339,
+        "Team": 19,
+        "Ant": 20,
+        "UI": 384,
+        "Text": 103,
+        "IDE": 134,
+        "Releng": 180,
+        "User Assistance": 27,
+        "Debug": 67,
+        "Resources": 52,
+        "Search": 12,
+        "Runtime": 38,
+        "Doc": 4,
+        "Compare": 12,
+        "CVS": 4,
+        "Website": 5,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 16
+      },
+      "Scripting": {
+        "Website": 4,
+        "Releng": 3,
+        "Text": 1,
+        "User Assistance": 1,
+        "SWT": 2,
+        "Team": 1,
+        "WebDAV": 1,
+        "UI": 1,
+        "IDE": 2,
+        "Resources": 1,
+        "Ant": 1,
+        "Debug": 1
+      },
+      "Search": {
+        "Search": 88,
+        "Text": 5,
+        "SWT": 4,
+        "IDE": 8,
+        "Resources": 1,
+        "UI": 1,
+        "Runtime": 1,
+        "User Assistance": 1,
+        "Debug": 1
+      },
+      "Team": {
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 5,
+        "Releng": 10,
+        "SWT": 7,
+        "Team": 78,
+        "Runtime": 9,
+        "Compare": 25,
+        "Debug": 3,
+        "CVS": 11,
+        "Resources": 5,
+        "UI": 11,
+        "Text": 9,
+        "IDE": 5,
+        "Website": 1,
+        "Search": 1
+      },
+      "Text": {
+        "Text": 494,
+        "UI": 158,
+        "SWT": 103,
+        "Search": 47,
+        "Runtime": 22,
+        "Resources": 24,
+        "Releng": 22,
+        "Ant": 5,
+        "IDE": 35,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 4,
+        "PMC": 1,
+        "Debug": 12,
+        "Team": 6,
+        "Compare": 8,
+        "Doc": 3,
+        "User Assistance": 1,
+        "Website": 1
+      },
+      "UI": {
+        "UI": 3308,
+        "Releng": 278,
+        "Debug": 123,
+        "Search": 60,
+        "Doc": 32,
+        "User Assistance": 128,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 55,
+        "Runtime": 194,
+        "IDE": 447,
+        "SWT": 561,
+        "Text": 205,
+        "CVS": 13,
+        "Team": 50,
+        "Resources": 172,
+        "Compare": 23,
+        "Ant": 33,
+        "Website": 5,
+        "Incubator": 1
+      },
+      "User Assistance": {
+        "WebDAV": 2,
+        "User Assistance": 193,
+        "Releng": 43,
+        "SWT": 20,
+        "IDE": 24,
+        "UI": 55,
+        "Compare": 3,
+        "Runtime": 17,
+        "Debug": 8,
+        "Doc": 16,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 9,
+        "Text": 6,
+        "Team": 10,
+        "Resources": 11,
+        "Ant": 2,
+        "Website": 2
+      },
+      "WebDAV": {
+        "Website": 1
+      },
+      "Website": {
+        "Website": 18,
+        "Releng": 29,
+        "Runtime": 1,
+        "SWT": 8,
+        "Update  (deprecated - use Eclipse>Equinox>p2)": 4,
+        "UI": 4,
+        "PMC": 1,
+        "WebDAV": 2,
+        "Doc": 11,
+        "Resources": 4,
+        "IDE": 7,
+        "Ant": 2,
+        "Team": 3,
+        "Debug": 2,
+        "Scripting": 1,
+        "User Assistance": 3,
+        "Text": 1,
+        "Compare": 1
+      }
+    },
+    "n_same_as_unrounded_model": 18590
+  }
+}

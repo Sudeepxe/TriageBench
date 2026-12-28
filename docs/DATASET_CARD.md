@@ -18,8 +18,8 @@ sizes, and MD5 checksums are pinned in `configs/dataset.yaml` and were
 matched exactly against locally downloaded files (`sample_data.csv`,
 `README.md`).
 
-This repository does **not** redistribute the dataset. See "Reproducing"
-below.
+This repository does **not** redistribute the dataset, apart from the 20 short
+sample issues that the [demo](../demo/README.md) shows. See "Reproducing" below.
 
 ## License note
 
@@ -32,10 +32,10 @@ CC-BY-SA-4.0 permits commercial use and adaptation; it requires (a)
 attribution to the original author, (b) a link to the license, (c)
 indication of whether changes were made, and (d) that adaptations be
 distributed under the same license. This project satisfies (a)-(c) via the
-attribution block below and does not currently distribute any adaptation
-of the dataset itself (only code that operates on a locally-downloaded
-copy), so (d) does not yet apply; if derived data artifacts are ever
-published, they will be licensed CC-BY-SA-4.0, not MIT.
+attribution block below. For (d), everything published here that contains
+or derives from the dataset's text is licensed CC-BY-SA-4.0, not MIT: the
+demo's sample issues and its trained model, in `demo/site/model/` and
+`demo/tests/parity.json`.
 
 ### Required attribution
 
@@ -44,8 +44,8 @@ published, they will be licensed CC-BY-SA-4.0, not MIT.
 > (DOI: [10.5281/zenodo.15348468](https://doi.org/10.5281/zenodo.15348468),
 > v1.0.1), licensed under
 > [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-> No modifications have been made to the redistributed data (the dataset
-> is not redistributed by this project at all; see "Reproducing" below).
+> The demo quotes 20 issues unedited and uses a model trained on the dataset.
+> The dataset itself is not redistributed.
 
 ## Scope used by TriageBench
 

@@ -1,0 +1,887 @@
+{
+ "arms": [
+  {
+   "id": "arm0",
+   "name": "TF-IDF + logistic regression",
+   "tested_on": "Full test splits",
+   "interval": "bootstrap 95% interval",
+   "scores": {
+    "test_in_distribution": {
+     "macro_f1": {
+      "value": 0.6294521943570354,
+      "low": 0.5931424422152899,
+      "high": 0.6565260001745755
+     },
+     "micro_f1": {
+      "value": 0.7399422521655438,
+      "low": 0.732306705165223,
+      "high": 0.7475777991658646
+     }
+    },
+    "test_temporal_shift": {
+     "macro_f1": {
+      "value": 0.4260865585269194,
+      "low": 0.4138594822072081,
+      "high": 0.4599655448062513
+     },
+     "micro_f1": {
+      "value": 0.6126412049488973,
+      "low": 0.6054868208714362,
+      "high": 0.6194190424959656
+     }
+    }
+   },
+   "latency_ms": {
+    "p50": 0.211,
+    "p95": 0.33
+   },
+   "throughput_per_sec": 18313.0
+  },
+  {
+   "id": "arm1",
+   "name": "DistilBERT",
+   "tested_on": "Full test splits, 3 seeds",
+   "interval": "± 1 standard deviation over 3 seeds",
+   "scores": {
+    "test_in_distribution": {
+     "macro_f1": {
+      "value": 0.6123053571099102,
+      "low": 0.5873822653151762,
+      "high": 0.6372284489046441,
+      "sd": 0.024923091794733922
+     },
+     "micro_f1": {
+      "value": 0.8097315795102128,
+      "low": 0.8082877648309924,
+      "high": 0.8111753941894332,
+      "sd": 0.0014438146792204302
+     }
+    },
+    "test_temporal_shift": {
+     "macro_f1": {
+      "value": 0.4449469152697597,
+      "low": 0.4410947676520717,
+      "high": 0.44879906288744775,
+      "sd": 0.003852147617688036
+     },
+     "micro_f1": {
+      "value": 0.6780347857270934,
+      "low": 0.6753374684341549,
+      "high": 0.680732103020032,
+      "sd": 0.002697317292938572
+     }
+    }
+   },
+   "latency_ms": {
+    "p50": 6.83,
+    "p95": 10.327
+   },
+   "throughput_per_sec": 10969.4
+  },
+  {
+   "id": "arm4",
+   "name": "QLoRA Qwen2.5-1.5B",
+   "tested_on": "500 issues per split, 1 seed",
+   "interval": "bootstrap 95% interval",
+   "scores": {
+    "test_in_distribution": {
+     "macro_f1": {
+      "value": 0.6262392350094408,
+      "low": 0.5685230116638209,
+      "high": 0.7050598647952324
+     },
+     "micro_f1": {
+      "value": 0.772,
+      "low": 0.738,
+      "high": 0.81
+     }
+    },
+    "test_temporal_shift": {
+     "macro_f1": {
+      "value": 0.47231765872987336,
+      "low": 0.4009015694516387,
+      "high": 0.5878284727132969
+     },
+     "micro_f1": {
+      "value": 0.69,
+      "low": 0.648,
+      "high": 0.73
+     }
+    }
+   },
+   "latency_ms": {
+    "p50": 218.4,
+    "p95": 304.5
+   },
+   "throughput_per_sec": 4.36
+  },
+  {
+   "id": "arm3",
+   "name": "Qwen2.5-1.5B, engineered prompt",
+   "tested_on": "500 issues per split",
+   "interval": "bootstrap 95% interval",
+   "scores": {
+    "test_in_distribution": {
+     "macro_f1": {
+      "value": 0.16642503728854258,
+      "low": 0.11605635059582428,
+      "high": 0.21198865853623422
+     },
+     "micro_f1": {
+      "value": 0.204,
+      "low": 0.166,
+      "high": 0.24
+     }
+    },
+    "test_temporal_shift": {
+     "macro_f1": {
+      "value": 0.19960873704677642,
+      "low": 0.11723448971687851,
+      "high": 0.2832004871060915
+     },
+     "micro_f1": {
+      "value": 0.268,
+      "low": 0.23,
+      "high": 0.306
+     }
+    }
+   },
+   "latency_ms": {
+    "p50": 146.6,
+    "p95": 188.2
+   },
+   "throughput_per_sec": 6.64
+  },
+  {
+   "id": "arm2",
+   "name": "Qwen2.5-1.5B, naive prompt",
+   "tested_on": "500 issues per split",
+   "interval": "bootstrap 95% interval",
+   "scores": {
+    "test_in_distribution": {
+     "macro_f1": {
+      "value": 0.12839274742412793,
+      "low": 0.08780019895448345,
+      "high": 0.1692846864267692
+     },
+     "micro_f1": {
+      "value": 0.166,
+      "low": 0.134,
+      "high": 0.2
+     }
+    },
+    "test_temporal_shift": {
+     "macro_f1": {
+      "value": 0.22467721936320972,
+      "low": 0.11871547850063453,
+      "high": 0.27642247549711363
+     },
+     "micro_f1": {
+      "value": 0.188,
+      "low": 0.156,
+      "high": 0.224
+     }
+    }
+   },
+   "latency_ms": {
+    "p50": 151.8,
+    "p95": 197.6
+   },
+   "throughput_per_sec": 6.46
+  }
+ ],
+ "efficiency": [
+  {
+   "id": "arm0",
+   "points": [
+    {
+     "per_class": "50",
+     "n_train": 985,
+     "n_seeds": 1,
+     "macro_f1": {
+      "test_in_distribution": {
+       "value": 0.3955199632030634,
+       "sd": 0.0
+      },
+      "test_temporal_shift": {
+       "value": 0.2954094499743101,
+       "sd": 0.0
+      }
+     }
+    },
+    {
+     "per_class": "200",
+     "n_train": 3412,
+     "n_seeds": 1,
+     "macro_f1": {
+      "test_in_distribution": {
+       "value": 0.4990233198803189,
+       "sd": 0.0
+      },
+      "test_temporal_shift": {
+       "value": 0.3649376297549491,
+       "sd": 0.0
+      }
+     }
+    },
+    {
+     "per_class": "1000",
+     "n_train": 15614,
+     "n_seeds": 1,
+     "macro_f1": {
+      "test_in_distribution": {
+       "value": 0.574672538462581,
+       "sd": 0.0
+      },
+      "test_temporal_shift": {
+       "value": 0.3980227062345509,
+       "sd": 0.0
+      }
+     }
+    },
+    {
+     "per_class": "full",
+     "n_train": 72736,
+     "n_seeds": 1,
+     "macro_f1": {
+      "test_in_distribution": {
+       "value": 0.6294521943570354,
+       "sd": 0.0
+      },
+      "test_temporal_shift": {
+       "value": 0.4260865585269194,
+       "sd": 0.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "arm1",
+   "points": [
+    {
+     "per_class": "50",
+     "n_train": 985,
+     "n_seeds": 3,
+     "macro_f1": {
+      "test_in_distribution": {
+       "value": 0.166809561406342,
+       "sd": 0.007932178545906601
+      },
+      "test_temporal_shift": {
+       "value": 0.09929535561163175,
+       "sd": 0.008590323135225212
+      }
+     }
+    },
+    {
+     "per_class": "200",
+     "n_train": 3412,
+     "n_seeds": 3,
+     "macro_f1": {
+      "test_in_distribution": {
+       "value": 0.41789968685084833,
+       "sd": 0.010948662295470802
+      },
+      "test_temporal_shift": {
+       "value": 0.290576514983406,
+       "sd": 0.0012469556393477398
+      }
+     }
+    },
+    {
+     "per_class": "1000",
+     "n_train": 15614,
+     "n_seeds": 3,
+     "macro_f1": {
+      "test_in_distribution": {
+       "value": 0.5341064802556145,
+       "sd": 0.004016244346049077
+      },
+      "test_temporal_shift": {
+       "value": 0.37402791750995235,
+       "sd": 0.0022840235621503346
+      }
+     }
+    },
+    {
+     "per_class": "full",
+     "n_train": 72736,
+     "n_seeds": 3,
+     "macro_f1": {
+      "test_in_distribution": {
+       "value": 0.6123053571099102,
+       "sd": 0.02034961923654811
+      },
+      "test_temporal_shift": {
+       "value": 0.4449469152697597,
+       "sd": 0.0031452653590711664
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "arm4",
+   "points": [
+    {
+     "per_class": "50",
+     "n_train": 985,
+     "n_seeds": 3,
+     "macro_f1": {
+      "test_in_distribution": {
+       "value": 0.21232327266551532,
+       "sd": 0.13334371477546067
+      },
+      "test_temporal_shift": {
+       "value": 0.18243493532936975,
+       "sd": 0.12167612703481637
+      }
+     }
+    },
+    {
+     "per_class": "200",
+     "n_train": 3412,
+     "n_seeds": 3,
+     "macro_f1": {
+      "test_in_distribution": {
+       "value": 0.4702763759268404,
+       "sd": 0.02667211487420847
+      },
+      "test_temporal_shift": {
+       "value": 0.35933205286187775,
+       "sd": 0.012651798007237683
+      }
+     }
+    },
+    {
+     "per_class": "1000",
+     "n_train": 15614,
+     "n_seeds": 3,
+     "macro_f1": {
+      "test_in_distribution": {
+       "value": 0.6272893538595742,
+       "sd": 0.029210155323740272
+      },
+      "test_temporal_shift": {
+       "value": 0.46804696123597384,
+       "sd": 0.03748516535448945
+      }
+     }
+    },
+    {
+     "per_class": "full",
+     "n_train": 72736,
+     "n_seeds": 1,
+     "macro_f1": {
+      "test_in_distribution": {
+       "value": 0.6262392350094408,
+       "sd": 0.0
+      },
+      "test_temporal_shift": {
+       "value": 0.47231765872987336,
+       "sd": 0.0
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "qlora_confusion": {
+  "test_in_distribution": {
+   "per_class": {
+    "Ant": {
+     "precision": 0.7894736842105263,
+     "recall": 1.0,
+     "f1": 0.8823529411764706,
+     "support": 15
+    },
+    "CVS": {
+     "precision": 0.5384615384615384,
+     "recall": 0.4117647058823529,
+     "f1": 0.4666666666666667,
+     "support": 17
+    },
+    "Compare": {
+     "precision": 0.7777777777777778,
+     "recall": 0.875,
+     "f1": 0.823529411764706,
+     "support": 8
+    },
+    "Debug": {
+     "precision": 0.9285714285714286,
+     "recall": 0.7428571428571429,
+     "f1": 0.8253968253968255,
+     "support": 35
+    },
+    "Doc": {
+     "precision": 1.0,
+     "recall": 0.2,
+     "f1": 0.33333333333333337,
+     "support": 5
+    },
+    "IDE": {
+     "precision": 0.5,
+     "recall": 0.09090909090909091,
+     "f1": 0.15384615384615385,
+     "support": 11
+    },
+    "Releng": {
+     "precision": 0.6296296296296297,
+     "recall": 0.85,
+     "f1": 0.723404255319149,
+     "support": 20
+    },
+    "Resources": {
+     "precision": 0.6818181818181818,
+     "recall": 0.6521739130434783,
+     "f1": 0.6666666666666666,
+     "support": 23
+    },
+    "Runtime": {
+     "precision": 0.8181818181818182,
+     "recall": 0.5294117647058824,
+     "f1": 0.6428571428571428,
+     "support": 17
+    },
+    "SWT": {
+     "precision": 0.8651685393258427,
+     "recall": 0.7549019607843137,
+     "f1": 0.806282722513089,
+     "support": 102
+    },
+    "Search": {
+     "precision": 1.0,
+     "recall": 0.375,
+     "f1": 0.5454545454545454,
+     "support": 8
+    },
+    "Team": {
+     "precision": 0.6274509803921569,
+     "recall": 0.8,
+     "f1": 0.7032967032967032,
+     "support": 40
+    },
+    "Text": {
+     "precision": 0.75,
+     "recall": 0.75,
+     "f1": 0.75,
+     "support": 16
+    },
+    "UI": {
+     "precision": 0.8,
+     "recall": 0.9444444444444444,
+     "f1": 0.8662420382165604,
+     "support": 144
+    },
+    "Update  (deprecated - use Eclipse>Equinox>p2)": {
+     "precision": 1.0,
+     "recall": 0.5789473684210527,
+     "f1": 0.7333333333333334,
+     "support": 19
+    },
+    "User Assistance": {
+     "precision": 0.6071428571428571,
+     "recall": 0.8947368421052632,
+     "f1": 0.7234042553191489,
+     "support": 19
+    },
+    "WebDAV": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    }
+   },
+   "confusion_matrix": {
+    "Ant": {
+     "Ant": 15
+    },
+    "CVS": {
+     "Team": 9,
+     "CVS": 7,
+     "SWT": 1
+    },
+    "Compare": {
+     "Team": 1,
+     "Compare": 7
+    },
+    "Debug": {
+     "Debug": 26,
+     "UI": 4,
+     "SWT": 3,
+     "Ant": 1,
+     "User Assistance": 1
+    },
+    "Doc": {
+     "User Assistance": 3,
+     "Doc": 1,
+     "UI": 1
+    },
+    "IDE": {
+     "UI": 6,
+     "Resources": 3,
+     "Team": 1,
+     "IDE": 1
+    },
+    "Releng": {
+     "Releng": 17,
+     "CVS": 1,
+     "Ant": 1,
+     "UI": 1
+    },
+    "Resources": {
+     "Runtime": 2,
+     "Resources": 15,
+     "Team": 1,
+     "UI": 2,
+     "Ant": 1,
+     "CVS": 1,
+     "Releng": 1
+    },
+    "Runtime": {
+     "Runtime": 9,
+     "Resources": 2,
+     "SWT": 3,
+     "UI": 2,
+     "Releng": 1
+    },
+    "SWT": {
+     "SWT": 77,
+     "Releng": 3,
+     "UI": 12,
+     "Team": 3,
+     "Debug": 1,
+     "User Assistance": 5,
+     "Text": 1
+    },
+    "Search": {
+     "Text": 1,
+     "Search": 3,
+     "Team": 1,
+     "SWT": 1,
+     "Compare": 1,
+     "User Assistance": 1
+    },
+    "Team": {
+     "Team": 32,
+     "Text": 2,
+     "Compare": 1,
+     "CVS": 4,
+     "SWT": 1
+    },
+    "Text": {
+     "Text": 12,
+     "SWT": 1,
+     "UI": 2,
+     "Resources": 1
+    },
+    "UI": {
+     "UI": 136,
+     "SWT": 2,
+     "Releng": 3,
+     "Ant": 1,
+     "IDE": 1,
+     "Team": 1
+    },
+    "Update  (deprecated - use Eclipse>Equinox>p2)": {
+     "Update  (deprecated - use Eclipse>Equinox>p2)": 11,
+     "Debug": 1,
+     "UI": 2,
+     "Team": 1,
+     "Releng": 2,
+     "User Assistance": 1,
+     "Resources": 1
+    },
+    "User Assistance": {
+     "User Assistance": 17,
+     "UI": 2
+    },
+    "WebDAV": {
+     "Team": 1
+    }
+   },
+   "n": 500
+  },
+  "test_temporal_shift": {
+   "per_class": {
+    "Ant": {
+     "precision": 0.5714285714285714,
+     "recall": 0.6666666666666666,
+     "f1": 0.6153846153846153,
+     "support": 6
+    },
+    "CVS": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    },
+    "Compare": {
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.8571428571428571,
+     "support": 3
+    },
+    "Debug": {
+     "precision": 0.56,
+     "recall": 0.7777777777777778,
+     "f1": 0.6511627906976745,
+     "support": 18
+    },
+    "Doc": {
+     "precision": 0.6666666666666666,
+     "recall": 0.5,
+     "f1": 0.5714285714285715,
+     "support": 4
+    },
+    "IDE": {
+     "precision": 0.42857142857142855,
+     "recall": 0.05454545454545454,
+     "f1": 0.09677419354838708,
+     "support": 55
+    },
+    "PMC": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 2
+    },
+    "Releng": {
+     "precision": 0.7191011235955056,
+     "recall": 0.9411764705882353,
+     "f1": 0.8152866242038216,
+     "support": 68
+    },
+    "Resources": {
+     "precision": 0.6,
+     "recall": 0.8181818181818182,
+     "f1": 0.6923076923076923,
+     "support": 11
+    },
+    "Runtime": {
+     "precision": 0.6428571428571429,
+     "recall": 0.6,
+     "f1": 0.6206896551724138,
+     "support": 15
+    },
+    "SWT": {
+     "precision": 0.8454545454545455,
+     "recall": 0.788135593220339,
+     "f1": 0.8157894736842106,
+     "support": 118
+    },
+    "Scripting": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    },
+    "Search": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666,
+     "support": 2
+    },
+    "Team": {
+     "precision": 0.2,
+     "recall": 0.3333333333333333,
+     "f1": 0.25,
+     "support": 3
+    },
+    "Text": {
+     "precision": 0.5142857142857142,
+     "recall": 0.782608695652174,
+     "f1": 0.6206896551724138,
+     "support": 23
+    },
+    "UI": {
+     "precision": 0.6982248520710059,
+     "recall": 0.7612903225806451,
+     "f1": 0.7283950617283951,
+     "support": 155
+    },
+    "User Assistance": {
+     "precision": 0.6,
+     "recall": 0.42857142857142855,
+     "f1": 0.5,
+     "support": 14
+    },
+    "Website": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 1
+    }
+   },
+   "confusion_matrix": {
+    "Ant": {
+     "Ant": 4,
+     "UI": 2
+    },
+    "CVS": {
+     "Team": 1
+    },
+    "Compare": {
+     "Compare": 3
+    },
+    "Debug": {
+     "Debug": 14,
+     "UI": 1,
+     "Text": 2,
+     "Ant": 1
+    },
+    "Doc": {
+     "Doc": 2,
+     "SWT": 1,
+     "Releng": 1
+    },
+    "IDE": {
+     "UI": 23,
+     "IDE": 3,
+     "Team": 1,
+     "Text": 6,
+     "Update  (deprecated - use Eclipse>Equinox>p2)": 2,
+     "SWT": 4,
+     "Debug": 6,
+     "Runtime": 2,
+     "Releng": 6,
+     "Resources": 1,
+     "User Assistance": 1
+    },
+    "PMC": {
+     "Releng": 2
+    },
+    "Releng": {
+     "Releng": 64,
+     "SWT": 1,
+     "UI": 2,
+     "Doc": 1
+    },
+    "Resources": {
+     "IDE": 1,
+     "Resources": 9,
+     "Releng": 1
+    },
+    "Runtime": {
+     "Ant": 1,
+     "Runtime": 9,
+     "UI": 1,
+     "Resources": 2,
+     "SWT": 1,
+     "Update  (deprecated - use Eclipse>Equinox>p2)": 1
+    },
+    "SWT": {
+     "Releng": 7,
+     "SWT": 93,
+     "UI": 14,
+     "Text": 1,
+     "Resources": 1,
+     "Debug": 1,
+     "User Assistance": 1
+    },
+    "Scripting": {
+     "Resources": 1
+    },
+    "Search": {
+     "Text": 1,
+     "Search": 1
+    },
+    "Team": {
+     "Releng": 1,
+     "Text": 1,
+     "Team": 1
+    },
+    "Text": {
+     "Text": 18,
+     "Compare": 1,
+     "UI": 3,
+     "Debug": 1
+    },
+    "UI": {
+     "Text": 6,
+     "SWT": 10,
+     "UI": 118,
+     "Resources": 1,
+     "Debug": 2,
+     "Team": 1,
+     "Releng": 5,
+     "User Assistance": 2,
+     "Ant": 1,
+     "Update  (deprecated - use Eclipse>Equinox>p2)": 3,
+     "IDE": 3,
+     "Runtime": 3
+    },
+    "User Assistance": {
+     "User Assistance": 6,
+     "UI": 5,
+     "Debug": 1,
+     "Team": 1,
+     "Releng": 1
+    },
+    "Website": {
+     "Releng": 1
+    }
+   },
+   "n": 500
+  }
+ },
+ "dataset": {
+  "n_issues": 122496,
+  "components": {
+   "UI": 37307,
+   "SWT": 25495,
+   "Team": 7205,
+   "Debug": 6920,
+   "Releng": 6731,
+   "Resources": 5495,
+   "Text": 5126,
+   "User Assistance": 5023,
+   "IDE": 4415,
+   "Ant": 4129,
+   "CVS": 3301,
+   "Update  (deprecated - use Eclipse>Equinox>p2)": 3278,
+   "Runtime": 3122,
+   "Compare": 2075,
+   "Search": 1244,
+   "Doc": 1123,
+   "Website": 186,
+   "Scripting": 108,
+   "PMC": 106,
+   "WebDAV": 92,
+   "Incubator": 15
+  },
+  "per_year": {
+   "2001": 3274,
+   "2002": 12048,
+   "2003": 10196,
+   "2004": 15264,
+   "2005": 12424,
+   "2006": 10653,
+   "2007": 8634,
+   "2008": 6799,
+   "2009": 5892,
+   "2010": 4411,
+   "2011": 3593,
+   "2012": 3980,
+   "2013": 3392,
+   "2014": 3331,
+   "2015": 3288,
+   "2016": 3350,
+   "2017": 2575,
+   "2018": 2498,
+   "2019": 2540,
+   "2020": 2380,
+   "2021": 1624,
+   "2022": 350
+  },
+  "relabelled_pct": 17.809,
+  "boundary": "2015-01-01",
+  "splits": {
+   "train": 72736,
+   "val": 15585,
+   "test_in_distribution": 15585,
+   "test_temporal_shift": 18590
+  }
+ }
+}

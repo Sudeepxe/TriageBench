@@ -74,6 +74,7 @@ def test_no_raw_data_or_checkpoints_are_tracked():
         ).stdout.splitlines()
     except (OSError, subprocess.CalledProcessError):
         pytest.skip("not a git checkout")
+    files = [f for f in files if f != "demo/site/model/weights.bin"]  # the 2 MB model the demo runs in the browser
     bad = [f for f in files if f.startswith("data/") or f.endswith((".safetensors", ".pt", ".bin", ".gguf", ".zip"))]
     assert not bad, bad
     csvs = [f for f in files if f.endswith(".csv") and not f.startswith("tests/fixtures/")]

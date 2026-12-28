@@ -7,8 +7,10 @@ asks for a private contact. Leave the details out of the issue.
 
 ## What is in scope
 
-TriageBench is a research benchmark. It runs no service, stores no user data and
-needs no credentials. The parts that handle untrusted input are:
+TriageBench is a research benchmark. It runs no server, stores no user data and
+needs no credentials to run. The [demo](demo/README.md) is a static page: what a
+visitor types stays in their browser and is only ever displayed as text. The parts
+that handle untrusted input are:
 
 - `scripts/download_dataset.py`, which checks every download against the MD5
   pinned in `configs/dataset.yaml`. Those are the checksums Zenodo publishes.

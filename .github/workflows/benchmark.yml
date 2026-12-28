@@ -4,6 +4,9 @@ name: Benchmark reproduction
 # compares it with the published run. It downloads about 8 GB from Zenodo, so
 # it runs on request only: from the Actions tab, or when a maintainer adds the
 # "benchmark" label to a pull request.
+#
+# It then trains the browser demo's model from the same data. On a labelled pull
+# request, a second job commits that model to the pull request's branch.
 on:
   workflow_dispatch:
   pull_request:
@@ -58,7 +61,18 @@ jobs:
           rm data/raw/platform_full.csv
       - name: Rebuild the splits, train Arm 0 and compare
         run: make benchmark-arm0 BENCHMARK_FLAGS='--markdown "$(GITHUB_STEP_SUMMARY)"'
-      # Metrics and issue ids only. The dataset text is never uploaded.
+      - name: Train and export the demo model
+        run: uv run python demo/export_model.py
+      # Model files plus the few short sample issues that the demo shows.
+      - name: Keep the demo model
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: demo-model
+          path: |
+            demo/site/model/
+            demo/tests/parity.json
+          retention-days: 90
+      # Metrics and issue ids only. The full dataset text is never uploaded.
       - name: Keep the rerun's results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -67,3 +81,32 @@ jobs:
           path: outputs/benchmark/
           if-no-files-found: ignore
           retention-days: 90
+
+  commit-demo-model:
+    # Only this job can write to the repository, and it runs no project code.
+    name: Commit the demo model
+    needs: arm0
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      BRANCH: ${{ github.event.pull_request.head.ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: demo-model
+          path: demo/
+      - name: Commit and push
+        run: |
+          git add demo/site/model demo/tests/parity.json
+          git diff --cached --quiet && { echo "The model is unchanged."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "demo: add the Arm 0 model trained by the benchmark workflow" \
+            -m "Trained from the raw dataset in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          git push origin "HEAD:$BRANCH"

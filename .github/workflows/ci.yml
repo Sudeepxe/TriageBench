@@ -34,7 +34,7 @@ jobs:
       - name: Install dependencies
         run: uv sync --extra dev --extra plots
       - name: Lint
-        run: uv run --no-sync ruff check src tests scripts
+        run: uv run --no-sync ruff check src tests scripts demo
       - name: Type check
         run: uv run --no-sync mypy
       - name: Rebuild and rescore the committed results
@@ -94,3 +94,25 @@ jobs:
           for script in evaluate_llm train_lora evaluate_lora error_analysis_arm4; do
             uv run --no-sync python "scripts/$script.py" --help > /dev/null
           done
+
+  demo:
+    name: Demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BROWSER_CHANNEL: chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The demo shows the committed results
+        run: python3 demo/build_results.py --check
+      - name: The browser model agrees with scikit-learn
+        run: node --test demo/tests/classifier.test.mjs
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.1
+      - name: Use the demo in a browser
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory demo/site > /dev/null 2>&1 &
+          curl -sS --retry 10 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8000/
+          node demo/tests/browser_check.mjs http://127.0.0.1:8000/
