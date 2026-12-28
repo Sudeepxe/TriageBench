@@ -57,6 +57,7 @@ const open = async (page) => {
   const response = await page.goto(url);
   assert.equal(response.status(), 200);
   await page.getByText("Model ready").waitFor({ timeout: 30000 });
+  await page.locator("#matrix table").waitFor(); // drawn last, so every chart is there
 };
 const route = async (page, summary, description) => {
   await page.locator("#sample").selectOption("");
@@ -120,7 +121,7 @@ try {
     await page.route("**/weights.b64", (r) => r.abort());
     await page.goto(url);
     await page.getByText("The model could not be loaded").waitFor();
-    assert.ok(await page.locator("#compare-chart svg").count());
+    await page.locator("#compare-chart svg").waitFor();
   });
 
   await check("links to GitHub work", {}, async (page) => {
