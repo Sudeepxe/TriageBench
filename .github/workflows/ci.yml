@@ -68,10 +68,12 @@ jobs:
       - name: Tests with coverage
         run: uv run --no-sync pytest -q -rs --cov --cov-report=term-missing --cov-fail-under=90
 
-  test-apple:
-    name: MLX tests (Apple Silicon)
-    runs-on: macos-latest
-    timeout-minutes: 20
+  test-mlx:
+    # MLX's CPU build. GitHub's shared Apple Silicon runners were unavailable
+    # when this was written, and the tests do not depend on the backend.
+    name: MLX tests (CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -80,9 +82,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: uv sync --extra dev --extra llm
-      # These five tests skip themselves when MLX is missing. Importing it
-      # first turns a broken install into a failure instead of a silent skip.
+        run: uv sync --extra dev --extra mlx-cpu
+      # These tests skip themselves when MLX is missing. Importing it first
+      # turns a broken install into a failure instead of a silent skip.
       - name: LoRA tests
         run: |
           uv run --no-sync python -c "import mlx.core, mlx_lm"
