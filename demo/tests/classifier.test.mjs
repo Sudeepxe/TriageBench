@@ -2,14 +2,13 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { Classifier, tokenize } from "../site/classifier.js";
+import { Classifier, decodeBase64, tokenize } from "../site/classifier.js";
 
 const modelDir = new URL(process.env.DEMO_MODEL_DIR ?? "../site/model/", import.meta.url);
 const fixture = new URL(process.env.DEMO_PARITY ?? "./parity.json", import.meta.url);
 const read = (name) => readFileSync(new URL(name, modelDir));
 const model = JSON.parse(read("model.json"));
-const bytes = read("weights.bin");
-const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+const buffer = decodeBase64(read("weights.b64").toString("ascii"));
 const classifier = new Classifier(model, read("vocab.txt").toString("utf8"), buffer);
 const parity = JSON.parse(readFileSync(fixture));
 

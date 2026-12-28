@@ -21,7 +21,7 @@ server, and their trained weights were not published.
 ```mermaid
 flowchart LR
     B["benchmark.yml<br/>raw dataset"] --> X["export_model.py<br/>retrain Arm 0"]
-    X --> M["site/model/<br/>about 3 MB"]
+    X --> M["site/model/<br/>about 4 MB"]
     R["reports/"] --> D["build_results.py"]
     D --> J["site/data/results.json"]
     M --> S["Static page<br/>classifier.js"]
@@ -31,7 +31,7 @@ flowchart LR
 
 The published Arm 0 run did not save its model, so `export_model.py` trains it
 again with the same data, split and settings. Weights are rounded to 16-bit
-integers to halve the download, and `site/model/evaluation.json` scores the
+integers to shrink the download, and `site/model/evaluation.json` scores the
 rounded model. [Trained on 2026-12-28](https://github.com/Sudeepxe/TriageBench/actions/runs/52366460167),
 it is as accurate as the published run, and rounding changed none of its 34,175
 test answers:

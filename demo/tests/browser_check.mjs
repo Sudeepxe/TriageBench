@@ -17,7 +17,7 @@ const deployed = process.env.CHECK_DEPLOYED === "1";
 if (deployed) {
   // index.html and README.md are left out: the host may add its own tags.
   const files = ["app.js", "charts.js", "classifier.js", "style.css", "data/results.json", "model/model.json",
-    "model/vocab.txt", "model/weights.bin", "model/evaluation.json", "model/samples.json"];
+    "model/vocab.txt", "model/weights.b64", "model/evaluation.json", "model/samples.json"];
   const current = async () => {
     for (const file of files) {
       const response = await fetch(new URL(file, url), { cache: "no-store" });
@@ -44,7 +44,12 @@ const check = async (name, options, body) => {
   page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
   const origins = new Set();
   page.on("request", (r) => r.url().startsWith("http") && origins.add(new URL(r.url()).origin));
-  await body(page, { problems, origins });
+  try {
+    await body(page, { problems, origins });
+  } catch (error) {
+    console.error(`FAILED  ${name}\nBrowser messages: ${problems.join("\n") || "none"}`);
+    throw error;
+  }
   await context.close();
   console.log(`ok  ${name}`);
 };
@@ -112,7 +117,7 @@ try {
   });
 
   await check("a missing model leaves the stored results usable", {}, async (page) => {
-    await page.route("**/weights.bin", (r) => r.abort());
+    await page.route("**/weights.b64", (r) => r.abort());
     await page.goto(url);
     await page.getByText("The model could not be loaded").waitFor();
     assert.ok(await page.locator("#compare-chart svg").count());
