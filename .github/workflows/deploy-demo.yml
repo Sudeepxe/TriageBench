@@ -1,0 +1,38 @@
+name: Deploy demo
+
+on:
+  pull_request:
+    paths: [.github/workflows/deploy-demo.yml]
+
+permissions: {}
+
+jobs:
+  check-token:
+    name: Hugging Face token
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HF_OWNER: sudeepxe12
+    steps:
+      # Reports whose token it is and what it may do. Never prints the token.
+      - name: Check the owner and write access
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error title=HF_TOKEN::The secret is missing or empty."; exit 1
+          fi
+          status=$(printf 'header = "Authorization: Bearer %s"\n' "$HF_TOKEN" |
+            curl -sS -K - -o whoami.json -w '%{http_code}' https://huggingface.co/api/whoami-v2)
+          if [ "$status" != 200 ]; then
+            echo "::error title=HF_TOKEN::Hugging Face refused the token (HTTP $status)."; exit 1
+          fi
+          owner=$(jq -r .name whoami.json)
+          role=$(jq -r '.auth.accessToken.role // "unknown"' whoami.json)
+          can_write=$(jq --arg owner "$HF_OWNER" '
+            .auth.accessToken | .role == "write" or
+            ([.fineGrained.scoped[]? | select(.entity.name == $owner) | .permissions[]] | index("repo.write") != null)
+          ' whoami.json)
+          echo "::notice title=HF_TOKEN::owner matches: $([ "$owner" = "$HF_OWNER" ] && echo yes || echo no), type: $role, can write repositories: $can_write"
+          [ "$owner" = "$HF_OWNER" ] && [ "$can_write" = true ]
