@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TriageBench: which model should route the issue?</title>
+<meta name="description" content="Route a software issue with a model running in your browser, then compare five approaches measured on 122,496 Eclipse Platform issues.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="logo.svg" alt="" width="48" height="48"><span>TriageBench</span></div>
+    <h1>Which model should route the issue?</h1>
+    <p class="lead">Every bug report has to reach the right component. TriageBench measures five ways to do that, from a 50-second classical model to a fine-tuned LLM, and tests each one on issues filed years after its training data.</p>
+    <nav aria-label="On this page">
+      <a href="#try">Try it</a><a href="#compare">Compare models</a><a href="#mistakes">Mistakes</a><a href="#speed">Speed</a><a href="#labels">Training data</a><a href="#dataset">Dataset</a><a href="#about">About</a>
+      <a class="source" href="https://github.com/Sudeepxe/TriageBench" target="_blank" rel="noopener">Source on GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p class="notice">This demo runs a model in your browser, so it needs JavaScript. The <a href="https://github.com/Sudeepxe/TriageBench#results-and-benchmarks">results are also on GitHub</a>.</p></noscript>
+
+  <section id="try" aria-labelledby="try-title">
+    <h2 id="try-title">Route an issue</h2>
+    <p>Pick a real test issue or write your own. The TF-IDF model runs in your browser, so nothing you type leaves this page.</p>
+    <div class="try">
+      <form id="issue-form">
+        <label for="sample">Start from</label>
+        <div class="row">
+          <select id="sample"><option value="">My own text</option></select>
+          <button type="button" id="random" class="quiet">Random issue</button>
+        </div>
+        <label for="summary">Summary</label>
+        <input id="summary" type="text" maxlength="255" autocomplete="off" placeholder="Breakpoint is ignored when stepping into a method">
+        <label for="description">Description</label>
+        <textarea id="description" rows="9" maxlength="20000" placeholder="What happened, and what did you expect?"></textarea>
+        <div class="row">
+          <button type="submit" id="route" disabled>Route issue</button>
+          <span id="model-status" class="muted" role="status">Loading the model (about 3 MB)…</span>
+        </div>
+      </form>
+      <div id="answer" class="card" aria-live="polite">
+        <p class="muted">The routing decision will appear here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">Averaged over components, no clear winner</h2>
+    <p id="compare-text">The three trained models overlap on macro-F1, which counts every component equally. Every trained model gets worse on issues filed from 2015 onward.</p>
+    <div class="controls">
+      <fieldset class="switch" id="metric-switch"><legend>Metric</legend></fieldset>
+    </div>
+    <figure class="card">
+      <div class="legend"><span><i class="dot id"></i>Same period as training</span><span><i class="dot shift"></i>2015 onward</span></div>
+      <div id="compare-chart" class="chart"></div>
+      <figcaption>Dots are scores with all training data. Lines are bootstrap 95% intervals, except DistilBERT, where they are ± 1 standard deviation over three seeds. The Qwen models were scored on 500 issues per split because generation is slow.</figcaption>
+      <details><summary>Show as a table</summary><div id="compare-table" class="scroll"></div></details>
+    </figure>
+  </section>
+
+  <section id="mistakes" aria-labelledby="mistakes-title">
+    <h2 id="mistakes-title">Where the models go wrong</h2>
+    <p id="mistakes-text">Each row is the component an issue belonged to, and each cell is the share sent to the component in that column. A perfect model would fill only the diagonal.</p>
+    <div class="controls">
+      <fieldset class="switch" id="matrix-model"><legend>Model</legend></fieldset>
+      <fieldset class="switch" id="matrix-split"><legend>Test issues</legend></fieldset>
+    </div>
+    <figure class="card">
+      <div id="matrix" class="scroll"></div>
+      <figcaption id="matrix-caption"></figcaption>
+      <details><summary>Show precision, recall and F1 for every component</summary><div id="matrix-table" class="scroll"></div></details>
+    </figure>
+  </section>
+
+  <section id="speed" aria-labelledby="speed-title">
+    <h2 id="speed-title">Latency differs a thousandfold</h2>
+    <p>Time to route one issue, measured on one Apple M5 laptop. The scale is logarithmic: each gridline is ten times slower than the last.</p>
+    <figure class="card">
+      <div class="legend"><span><i class="dot id"></i>Median</span><span><i class="dot open"></i>95th percentile</span></div>
+      <div id="speed-chart" class="chart"></div>
+      <figcaption>TF-IDF ran on the CPU and the others on Apple's GPU. The time shown under “Route an issue” is measured on your own device and is not part of this chart.</figcaption>
+      <details><summary>Show as a table</summary><div id="speed-table" class="scroll"></div></details>
+    </figure>
+  </section>
+
+  <section id="labels" aria-labelledby="labels-title">
+    <h2 id="labels-title">The ranking depends on how much labelled data you have</h2>
+    <p>TF-IDF leads with 50 examples per component. By 1,000, the fine-tuned LLM has the highest estimate, and with all the data the three are close again.</p>
+    <div class="controls">
+      <fieldset class="switch" id="labels-split"><legend>Test issues</legend></fieldset>
+    </div>
+    <figure class="card">
+      <div class="legend"><span><i class="line a"></i>TF-IDF</span><span><i class="line b"></i>DistilBERT</span><span><i class="line c"></i>QLoRA Qwen2.5-1.5B</span></div>
+      <div id="labels-chart" class="chart"></div>
+      <figcaption>Macro-F1, averaged over seeds: one for TF-IDF, three for the others, except one for QLoRA with all the data. One of the three QLoRA runs at 50 per component collapsed and scored 0.024, which pulls its average down.</figcaption>
+      <details><summary>Show as a table</summary><div id="labels-table" class="scroll"></div></details>
+    </figure>
+  </section>
+
+  <section id="dataset" aria-labelledby="dataset-title">
+    <h2 id="dataset-title">The dataset</h2>
+    <p id="dataset-text"></p>
+    <div class="pair">
+      <div>
+      <figure class="card">
+        <h3>Issues filed per year</h3>
+        <div class="legend"><span><i class="box id"></i>Training period</span><span><i class="box shift"></i>2015 onward</span></div>
+        <div id="years-chart" class="chart"></div>
+        <details><summary>Show as a table</summary><div id="years-table" class="scroll"></div></details>
+      </figure>
+      <div class="scroll" id="splits-table"></div>
+      </div>
+      <figure class="card">
+        <h3>Issues per component</h3>
+        <div id="components-chart" class="chart"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">What is live, what is stored, and what to doubt</h2>
+    <div class="pair">
+      <div>
+        <h3>How this page works</h3>
+        <ul>
+          <li><strong>Live:</strong> the TF-IDF answer, its probabilities, the words behind it and its timing. They come from a real model running in your browser.</li>
+          <li><strong>Stored:</strong> everything else, including the QLoRA answers on test issues. They are results saved when the experiments ran.</li>
+          <li><strong>Simulated:</strong> nothing.</li>
+        </ul>
+        <p id="provenance"></p>
+        <h3>Built with</h3>
+        <p>scikit-learn, PyTorch, Hugging Face Transformers and MLX for the experiments. Plain JavaScript for this page, with no framework, tracking or server.</p>
+      </div>
+      <div>
+        <h3>Known limitations</h3>
+        <ul>
+          <li>The models know one project, Eclipse Platform. Text about other software still gets one of its 21 components.</li>
+          <li>The QLoRA and prompted models were scored on 500 issues per split, so their estimates are less certain.</li>
+          <li>The correct answer is where an issue finally settled. That changed at least once for <span id="relabelled"></span>% of issues, so some errors cannot be avoided from the text alone.</li>
+          <li>Probabilities are the model's own scores and have not been checked for calibration.</li>
+          <li>The planned comparison with a frontier API was never run.</li>
+        </ul>
+        <h3>Read more</h3>
+        <ul>
+          <li><a href="https://github.com/Sudeepxe/TriageBench" target="_blank" rel="noopener">Source code</a></li>
+          <li><a href="https://github.com/Sudeepxe/TriageBench#system-architecture" target="_blank" rel="noopener">Architecture</a></li>
+          <li><a href="https://github.com/Sudeepxe/TriageBench/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noopener">Methodology</a></li>
+          <li><a href="https://github.com/Sudeepxe/TriageBench/blob/main/docs/LIMITATIONS.md" target="_blank" rel="noopener">All limitations</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Issue text and labels: <a href="https://zenodo.org/doi/10.5281/zenodo.15348468" target="_blank" rel="noopener">Eclipse issue report dataset</a> v1.0.1 by Noelia López Durán, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The sample issues are unedited excerpts, and the model trained on the dataset is shared under the same licence. Code: MIT.</p>
+</footer>
+<div id="tooltip" role="status" hidden></div>
+</body>
+</html>
