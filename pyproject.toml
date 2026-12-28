@@ -21,6 +21,7 @@ dev = [
   "pytest-cov>=5.0",
   "ruff>=0.6",
   "mypy>=1.10",
+  "types-requests>=2.32",
 ]
 encoder = [
   "torch>=2.3",
@@ -53,3 +54,14 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.mypy]
+files = ["src"]
+python_version = "3.11"
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["triagebench"]
