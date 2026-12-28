@@ -25,6 +25,7 @@ dist/
 checkpoints/
 *.pt
 *.bin
+!demo/site/model/weights.bin
 *.safetensors
 *.gguf
 outputs/
