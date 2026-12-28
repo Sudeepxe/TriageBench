@@ -1,0 +1,162 @@
+[
+  {
+    "id": "192076",
+    "split": "test_in_distribution",
+    "summary": "Optional features should get second chance",
+    "description": "In learning of optional features, we are using one for a Europa feature. \n\nOne of the first things I noticed though, is that is a person does not install it the first time they get a chance, they are never offered it again. \n\nGuess they'd have to uninstall the original feature (which names the optional feature) and \"start over\". \n\nI just wanted to capture this need before forgetting, since this is the \"normal\" and hence expect behavior of most optional-install software I've worked with as an end-user.",
+    "component": "Update  (deprecated - use Eclipse>Equinox>p2)",
+    "qlora_prediction": "Update  (deprecated - use Eclipse>Equinox>p2)"
+  },
+  {
+    "id": "231465",
+    "split": "test_in_distribution",
+    "summary": "CTabFolder should share selectionHighlightGradientColorsCache across instances",
+    "description": "Eclipse 3.3 and 3.4\n\nThe gradient for the CTabFolder seems to require quite some colors (as opposed to draw the gradient natively). I found out that the cache is not shared across multiple instances of CTabFolder. So, for any stack in Eclipse, 22 Colors are allocated. I suggest making the selectionHighlightGradientColorsCache somewhat static to avoid having to create the colors multiple times. This should greatly reduce the number of handles Eclipse requires and avoid Out Of Handles exceptions.",
+    "component": "SWT",
+    "qlora_prediction": "SWT"
+  },
+  {
+    "id": "13271",
+    "split": "test_in_distribution",
+    "summary": "Topic synchronize is broken",
+    "description": "Search, the select topic, then synchronize. \nThe book home page is loaded, replacing the topic content.",
+    "component": "User Assistance",
+    "qlora_prediction": "User Assistance"
+  },
+  {
+    "id": "95105",
+    "split": "test_in_distribution",
+    "summary": "[DND] DBCS3.3: DBCS named file drag&drop not function",
+    "description": "driver : Eclipse3.1 I20050513-0010\nJVM : Sun 1.4.2_07\nPlatform : Solaris 9 (9/2004) and Solaris 10 (3/2005)\nlocale : ja for Japanese, ko for Korean, zh for S Chinese, zh-TW for T Chinese\n\nsteps\n1. drag a DBCS named file at Nautilus (2.0.7 on Solaris9, 2.6.1 on Solaris10)\n2. drop it at a project of Eclipse Package Explorer\n\nresult\nNothing happen. No error stack. \nEnglish named file worked fine.",
+    "component": "SWT",
+    "qlora_prediction": "SWT"
+  },
+  {
+    "id": "332029",
+    "split": "test_in_distribution",
+    "summary": "[ViewMgmt] ShowViewHandler(boolean) constructor's boolean parameter may be ignored",
+    "description": "On line 71 of org.eclipse.ui.handlers.ShowViewHandler, we arbitrarily change the field to be whatever the parameter's value is. This makes the original definition in the constructor obsolete. :|",
+    "component": "UI",
+    "qlora_prediction": "UI"
+  },
+  {
+    "id": "300114",
+    "split": "test_in_distribution",
+    "summary": "[CommonNavigator] PipelineShapeModification does not handle all set operations correctly",
+    "description": "The PipelineShapeModification is associated with a Set that can be manipulated by the user to alter what they want to appear.  However not all of the Set operations are correctly supported by the Set's implementation class, ContributorTrackingSet.  Either the restrictions on what you  can do should be spelled out, or all of the operations should be correctly supported.  Examples of unsupported operations are clear() and Iterator.remove().",
+    "component": "UI",
+    "qlora_prediction": "UI"
+  },
+  {
+    "id": "225029",
+    "split": "test_in_distribution",
+    "summary": "Cant start Eclipse 3.4 M6: Unable to acquire application service",
+    "description": "Created attachment 94305\nLog file\n\nBuild ID: I20080330-1350\n\nSteps To Reproduce:\n1. Unzipped Eclipse 3.4 M6 into a new location.\n2. My eclipse install had some .link files in the links folder - which i also copied into the new install location\n3. I use the following windows shortcut to start eclipse:\nD:\\Softwares\\eclipse\\core\\eclipse\\eclipse.exe -clean -data D:\\eclipseData\\workspace -configuration D:\\eclipseData\\configuration -vm D:\\Softwares\\jdk1.6.0\\bin\\javaw.exe -vmargs -Xms128M -Xmx512M -Xss256K -XX:PermSize=64m -XX:MaxPermSize=512M\n\n\nMore information:\nI will also attach the log file",
+    "component": "Resources",
+    "qlora_prediction": "Runtime"
+  },
+  {
+    "id": "120591",
+    "split": "test_in_distribution",
+    "summary": "[Viewers] Filtered Tree: clicking Clear button disables OK/Next button",
+    "description": "[I20051213-0010, Windows XP]\n\nThis happens in the filtered tree for Show View, and for Import:\n\n1. Type a filter text\n2. arrow down to select an item (note that OK/Next is now enabled)\n3. Click on the Clear button.\n--> OK/Next is disabled, you have to click on the item again. Expected behaviour: The button stays in its enabled state since the selection in the tree did not change.",
+    "component": "UI",
+    "qlora_prediction": "UI"
+  },
+  {
+    "id": "291753",
+    "split": "test_in_distribution",
+    "summary": "Use non-local resources instead of groups",
+    "description": "While looking at the groups implementation I noticed that this can be perhaps replaced with non-local resources. This bug is to investigate this idea.",
+    "component": "Resources",
+    "qlora_prediction": "Resources"
+  },
+  {
+    "id": "170700",
+    "split": "test_in_distribution",
+    "summary": "[EditorMgmt] Multi-select open only opens 1 tab with 3.3 presentation",
+    "description": "Using the 3.3 presentation.\nIn the package explorer or navigator, multi-select a set of files.  Right-click->open.\n\nExpected: a tab for each of the selected files.\nResults: Only 1 tab is opened showing 1 of the files.",
+    "component": "UI",
+    "qlora_prediction": "UI"
+  },
+  {
+    "id": "521849",
+    "split": "test_temporal_shift",
+    "summary": "Fix deprecated warnings in Mac native build",
+    "description": "We need to fix the deprecated warnings in the mac native build. The MACOSX_DEPLOYMENT_TARGET was changed to 10.10 for Photon via Bug 516805. Some of the warnings are due to this change as well.\n\nThere are 18 warnings currently. We need go through the list of warnings and create separate bugs for the ones that we want to fix.",
+    "component": "SWT",
+    "qlora_prediction": "Releng"
+  },
+  {
+    "id": "569185",
+    "split": "test_temporal_shift",
+    "summary": "Printer class does not work on Mac",
+    "description": "Created attachment 284895\nSimple printing code flow\n\nBuild I20201122-1800\n\nPrinter fails to work at all. No print jobs are being queued, or in the case of \"Save as PDF\", no files are being created. Could observe that it is working on El Capitan, but no longer on Catalina and Big Sur.\n\nTinkered and managed to make it work with this modification:\n\n--- Printer.java\npublic boolean startJob(String jobName) {\n...\nif (createContext()) {\n  NSGraphicsContext.setCurrentContext(operation.context());\n  view.beginDocument();\n  return true;\n}\n...\n---",
+    "component": "SWT",
+    "qlora_prediction": "SWT"
+  },
+  {
+    "id": "528209",
+    "split": "test_temporal_shift",
+    "summary": "[macOS] Wrong default font",
+    "description": "Created attachment 271798\nScreenshot\n\nThe new default font supposed to be Menlo on macOS, but in my freshly oomphed platform workspace it is .AppleSystemUIFont 11.\n\nPressing \"Reset\" for Text Font fixes it to Menlo 12.\n\nWhat I did:\n- Run Oomph installer\n- Select all Platform projects\n- Wait for provisioned workspace",
+    "component": "UI",
+    "qlora_prediction": "UI"
+  },
+  {
+    "id": "463717",
+    "split": "test_temporal_shift",
+    "summary": "Cannot start server using keyboard shortcut \"ctrl + alt + R\"",
+    "description": "Staring a server is assigned a keyboard shortcut \"Ctrl + Alt + R\". I tried the combination on Luna SR2 for a liberty server, but the server won't start. I was able to stop/debug the server using Ctrl +Alt + S/Ctrl +Alt + D respectively.",
+    "component": "UI",
+    "qlora_prediction": "Debug"
+  },
+  {
+    "id": "500689",
+    "split": "test_temporal_shift",
+    "summary": "[DI] Ease using DI from Eclipse 3.x APIs",
+    "description": "The Platform should make it easier and more pleasant to use DI and contexts from plugins and applications for the Eclipse 3.x APIs.\n\nThis is an umbrella bug.",
+    "component": "Runtime",
+    "qlora_prediction": "Runtime"
+  },
+  {
+    "id": "539830",
+    "split": "test_temporal_shift",
+    "summary": "Improve message to restart Eclipse SDK on Zoom change notification",
+    "description": "Current message:\nWould you like to restart the Eclipse SDK to apply the zoom changes?\n\nImproved message:\nWould you like to restart the Eclipse for the zoom changes to take full effect?",
+    "component": "UI",
+    "qlora_prediction": "Releng"
+  },
+  {
+    "id": "537543",
+    "split": "test_temporal_shift",
+    "summary": "Error markers missing on project explorer with hierarchical view",
+    "description": "Created attachment 275205\nScreenshot\n\nWith photon, no error markers are shown at project level in the  \"project explorer\" with \"Hierarchical\" project presentation.\n\nSteps to reproduce:\n- Create a fresh workspace\n- Switch to project explorer, switch view to \"hierarchical\"\n- Create a java project\n- Create a class\n- type something in the class that produces an error, save the class\n\nResult:\n- error markers (little red cross at the folder icon) are shown up to the \"src\" folder but not at project level\n\nExpected result:\n- the project should be marked as \"error\"",
+    "component": "IDE",
+    "qlora_prediction": "UI"
+  },
+  {
+    "id": "526435",
+    "split": "test_temporal_shift",
+    "summary": "Add command name for E4 Spies",
+    "description": "Created attachment 271162\nKeybinding page show missing names\n\nThe command names are not uniques for E4 Spies. See attached picture.\n\nTo reproduce: open the Keys preference page and search for spy.",
+    "component": "UI",
+    "qlora_prediction": "UI"
+  },
+  {
+    "id": "574342",
+    "split": "test_temporal_shift",
+    "summary": "The word 'instanceof' is not correctly spelled",
+    "description": "I have upgraded to 4.20 and getting now\n\n> The word 'instanceof' is not correctly spelled\n\non my java source files for the following constructs\n\n if(element instanceof X) {\n \n }",
+    "component": "UI",
+    "qlora_prediction": "UI"
+  },
+  {
+    "id": "508934",
+    "split": "test_temporal_shift",
+    "summary": "When using -showlocation, the corresponding preference on the Workspace preference page is not checked",
+    "description": "eclipse-SDK-I20161208-0830-win32-x86_64.\n\nWhen using -showlocation, the corresponding preference on the Workspace preference page is not checked.",
+    "component": "IDE",
+    "qlora_prediction": "UI"
+  }
+]
