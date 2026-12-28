@@ -2,7 +2,7 @@
 
 A static page that routes an issue with a real model in the visitor's browser and
 shows the benchmark's stored results. No server, account or API key.
-[Back to the project README](../README.md)
+[Open the demo](https://sudeepxe12-triagebench.static.hf.space) · [Back to the project README](../README.md)
 
 ## What is real
 

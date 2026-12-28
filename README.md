@@ -17,6 +17,9 @@ then tests each one on issues filed years after its training data.
 
 [Results](#results-and-benchmarks) · [Quick start](#quick-start) · [Architecture](#system-architecture) · [Limitations](#limitations) · [Documentation](docs/README.md)
 
+[<img src="docs/assets/readme/live-demo.svg" alt="Live Demo: try TriageBench in your browser" height="44">](https://sudeepxe12-triagebench.static.hf.space)<br />
+<sub>A small model runs live in your browser. The larger models' results are stored. No account needed.</sub>
+
 <img src="docs/assets/readme/hero.png" alt="Primary macro-F1 at full training data for five approaches, in-distribution and under temporal shift, with median latency. TF-IDF 0.63 and 0.43 at 0.21 ms; DistilBERT 0.61 and 0.44 at 6.83 ms; QLoRA 0.63 and 0.47 at 218 ms; engineered prompt 0.17 and 0.20 at 147 ms; naive prompt 0.13 and 0.22 at 152 ms." width="1000">
 
 <br />
@@ -244,6 +247,7 @@ per-class figures and examples.
 ```text
 TriageBench/
 ├── configs/                  Frozen dataset, split, model and hardware settings
+├── demo/                     Browser demo, its tests and build scripts
 ├── docs/                     Methodology, results, analysis and experiment log
 │   └── assets/readme/        README figures and the script that builds them
 ├── reports/                  Dataset measurements
