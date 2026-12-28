@@ -167,7 +167,7 @@ regression test in `tests/test_csv_parser.py`).
   `configs/experiments.yaml`, each introduced in a single commit and never
   changed afterwards; all 50 result files carry identical split metadata.
 - **Long-tail policy:** primary macro-F1 averages the 20 classes with at least
-  50 training examples; Incubator is reported separately and counted in
+  50 examples in the full dataset (not the training split); Incubator is reported separately and counted in
   micro-F1 and confusion matrices (`long_tail_policy.py`).
 - **Uncertainty:** 1000-resample percentile bootstrap, 95% intervals.
 - **LLM arms:** greedy decoding, at most 20 new tokens; an output that does not

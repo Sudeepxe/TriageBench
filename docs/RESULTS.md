@@ -35,8 +35,11 @@ generation latency and 4.4 GB peak training memory on the local Apple M5
 ### Interpretation
 
 1. **Given enough labels, three quite different approaches reach similar ID
-   accuracy.** At full data, Arms 0, 1 and 4 have primary macro-F1 between
+   macro-F1.** At full data, Arms 0, 1 and 4 have primary macro-F1 between
    0.61 and 0.63 with overlapping intervals; the data do not separate them.
+   Micro-F1 (accuracy) is different: DistilBERT scores 0.810 against 0.740 for
+   TF-IDF, both on the full test split, and their bootstrap intervals do not
+   overlap.
    Arms 2 and 3 (no fine-tuning) are far lower (0.13 and 0.17), so prompting a
    1.5B model alone is not competitive here; fixing the output *format* (unparseable
    62.6% -> 7.4%) did not fix accuracy.
@@ -140,10 +143,10 @@ metric.
   tested regime**, though the gap narrows steadily as training data
   grows (0.229 at 50/class -> 0.017 at full, and the full-regime gap is
   within bootstrap noise).
-- **A genuine crossover exists**, but only on two of the four metrics:
+- **A genuine crossover exists** on three of the four metrics:
   DistilBERT overtakes TF-IDF on full micro-F1 somewhere between the
-  1000/class and full regimes, and on temporal-shift primary macro-F1
-  at the full regime (0.445 vs. 0.426) -- the encoder generalizes
+  200/class and 1000/class regimes (both test splits), and on
+  temporal-shift primary macro-F1 at the full regime (0.445 vs. 0.426) -- the encoder generalizes
   slightly better to the held-out recent era once given enough data,
   despite trailing on the in-distribution headline metric.
 - **Every arm degrades substantially under temporal shift**: Arm 0 drops
@@ -155,8 +158,8 @@ metric.
   `docs/EXPERIMENT_LOG.md` EXP-005) -- a single-seed full-regime
   estimate would have been noticeably less reliable than at smaller
   regimes.
-- **Latency**: Arm 0 (scikit-learn, Apple M5 CPU) p50 0.186ms / p95
-  0.288ms, ~22,000 req/s batched. Arm 1 (DistilBERT, Apple M5 MPS) p50
+- **Latency**: Arm 0 (scikit-learn, Apple M5 CPU) p50 0.211ms / p95
+  0.330ms, ~18,300 req/s batched at full data. Arm 1 (DistilBERT, Apple M5 MPS) p50
   ~7ms / p95 ~10-64ms (varies by regime's tokenizer warm state),
   ~11,000 req/s batched. See individual result files for exact
   per-regime figures; M5 numbers are not compared against any NVIDIA
@@ -201,7 +204,8 @@ cost. Evaluated on the SAME fixed 500-example paired subset as Arms
 **Status: complete. Regimes 50/200/1000 per class have 3 seeds each; the
 full regime has seed 0 only** (pre-committed on compute grounds in
 `docs/EXPERIMENT_LOG.md` EXP-007, before any Arm 4 result existed --
-one full-regime seed is ~14-16h of active compute on this laptop).
+one full-regime seed was expected to need ~14-16h of active compute;
+the later estimate from logged step rates is ~11.9h).
 Full-regime seed 0 first ran to iteration 10,896 and was lost to an
 unexplained reboot (logged in EXP-007), then was rerun unchanged. Some
 Arm 4 `train_seconds` values (e.g. full regime: 87,683.9s wall-clock)
@@ -304,7 +308,7 @@ label; see EXP-007 for the full diagnosis)**. Per-seed detail
   - **Cost/latency**: Arm 4 generation p50 218ms / p95 305ms per
     example (test-ID, M5 MPS), versus sub-millisecond Arm 0 and ~7ms
     Arm 1; peak training memory 4.4GB. Arm 4 full-data training was
-    ~14-16h of active compute versus ~2h for Arm 1 and minutes for
+    an estimated ~11.9h of active compute versus ~2h for Arm 1 and 51s for
     Arm 0 (wall-clock 24.4h, inflated by sleep).
   - **Incubator (rare class)**: `rare_class_metrics` is empty for Arm 4
     because Incubator does not appear in either 500-example subset, so
