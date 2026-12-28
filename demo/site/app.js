@@ -6,7 +6,7 @@ const SPLITS = { test_in_distribution: "Same period as training", test_temporal_
 const [SAME, LATER] = Object.keys(SPLITS);
 const SPLIT_CHOICES = { [SAME]: "Same period", [LATER]: SPLITS[LATER] }; // short enough for a phone
 const percent = (v) => (v > 0 && v < 0.01 ? "<1%" : `${Math.round(v * 100)}%`);
-const shortName = (component) => component.replace(/\s*\(deprecated.*\)$/, " (deprecated)");
+const shortName = (component) => component.replace(/\s*\(deprecated.*\)$/, " (old)");
 
 async function getJson(path) {
   const response = await fetch(path);

@@ -31,8 +31,17 @@ flowchart LR
 
 The published Arm 0 run did not save its model, so `export_model.py` trains it
 again with the same data, split and settings. Weights are rounded to 16-bit
-integers to halve the download. `site/model/evaluation.json` scores the rounded
-model and counts how many answers the rounding changed.
+integers to halve the download, and `site/model/evaluation.json` scores the
+rounded model. [Trained on 2026-12-28](https://github.com/Sudeepxe/TriageBench/actions/runs/52366460167),
+it is as accurate as the published run, and rounding changed none of its 34,175
+test answers:
+
+| | Published Arm 0 | Demo model |
+|---|---:|---:|
+| Macro-F1, same period as training | 0.629 | 0.627 |
+| Macro-F1, 2015 onward | 0.426 | 0.427 |
+| Micro-F1, same period as training | 0.740 | 0.740 |
+| Micro-F1, 2015 onward | 0.613 | 0.613 |
 
 `site/classifier.js` repeats scikit-learn's steps: split the text into words, count
 words and word pairs, apply TF-IDF weights, then a softmax over 21 components.
