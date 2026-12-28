@@ -1,5 +1,6 @@
 """The demo's exported model must answer like the scikit-learn model it came from."""
 
+import base64
 import importlib.util
 import json
 from pathlib import Path
@@ -43,7 +44,7 @@ def test_model_file_records_classes_and_provenance(pipeline, tmp_path):
     n, classes = model["n_features"], len(model["classes"])
     assert model["classes"] == ["Debug", "SWT", "UI"]
     assert model["license"] == "CC-BY-SA-4.0"
-    assert (tmp_path / "weights.bin").stat().st_size == 4 * n + 2 * n * classes
+    assert len(base64.b64decode((tmp_path / "weights.b64").read_text())) == 4 * n + 2 * n * classes
 
 
 def test_samples_skip_long_and_personal_text():

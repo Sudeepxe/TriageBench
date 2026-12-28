@@ -85,6 +85,10 @@ export class Classifier {
   }
 }
 
+export function decodeBase64(text) {
+  return Uint8Array.from(atob(text), (c) => c.charCodeAt(0)).buffer;
+}
+
 export async function loadClassifier(base = "model/") {
   const get = async (name) => {
     const response = await fetch(base + name);
@@ -94,7 +98,7 @@ export async function loadClassifier(base = "model/") {
   const [model, vocab, weights] = await Promise.all([
     get("model.json").then((r) => r.json()),
     get("vocab.txt").then((r) => r.text()),
-    get("weights.bin").then((r) => r.arrayBuffer()),
+    get("weights.b64").then((r) => r.text()).then(decodeBase64),
   ]);
   return new Classifier(model, vocab, weights);
 }

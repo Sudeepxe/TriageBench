@@ -7,9 +7,11 @@ data in the published run), then writes three files the browser can read:
 
     model.json    classes, intercepts, scales and provenance
     vocab.txt     one n-gram per line, in feature order
-    weights.bin   IDF weights (float32), then coefficients (int16), little-endian
+    weights.b64   IDF weights (float32), then coefficients (int16), little-endian,
+                  as base64 text. Hugging Face redirects binary files to another
+                  domain, which the page's security policy blocks.
 
-Coefficients are rounded to 16-bit integers to halve the download. The test
+Coefficients are rounded to 16-bit integers to shrink the download. The test
 splits are scored with the exported files, not with scikit-learn, so
 `evaluation.json` describes the model that visitors actually use.
 
@@ -21,6 +23,7 @@ Run from the repository root after preparing the dataset (docs/REPRODUCING.md):
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import random
 import re
@@ -78,7 +81,8 @@ def export_model(pipeline: Pipeline, out_dir: Path, provenance: dict) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "vocab.txt").write_text("\n".join(terms) + "\n", encoding="utf-8")
     # Feature by feature, so scoring one n-gram reads one contiguous slice.
-    (out_dir / "weights.bin").write_bytes(vectorizer.idf_.astype("<f4").tobytes() + quantized.T.tobytes())
+    weights = vectorizer.idf_.astype("<f4").tobytes() + quantized.T.tobytes()
+    (out_dir / "weights.b64").write_text(base64.b64encode(weights).decode("ascii"), encoding="ascii")
     model = {
         "format": 1,
         "classes": [str(c) for c in classifier.classes_],
@@ -94,7 +98,7 @@ def score_exported(out_dir: Path, texts: list[str]) -> tuple[list[str], np.ndarr
     """Predictions and probabilities computed from the exported files alone."""
     model = json.loads((out_dir / "model.json").read_text(encoding="utf-8"))
     terms = (out_dir / "vocab.txt").read_text(encoding="utf-8").split("\n")[:-1]
-    raw = (out_dir / "weights.bin").read_bytes()
+    raw = base64.b64decode((out_dir / "weights.b64").read_text(encoding="ascii"))
     n, classes = model["n_features"], model["classes"]
     idf = np.frombuffer(raw, "<f4", n).astype(float)
     coef = np.frombuffer(raw, "<i2", n * len(classes), offset=4 * n).reshape(n, -1) * np.array(model["scales"])
