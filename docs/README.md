@@ -23,6 +23,7 @@
 ## Run it yourself
 
 - [Reproducing the experiments](REPRODUCING.md): data preparation, each model arm and the analysis steps.
+- [Engineering](ENGINEERING.md): tests, CI, result checks and security scanning.
 - [Contributing](../CONTRIBUTING.md): checks to run and rules for changing results.
 
 ## README figures

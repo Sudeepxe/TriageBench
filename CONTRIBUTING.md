@@ -9,7 +9,7 @@ all useful. For a larger change, please
 ```bash
 uv venv
 uv pip install -e ".[dev,encoder,llm,plots]"
-make test lint
+make test lint typecheck verify-results
 ```
 
 The tests use synthetic data and need no dataset, GPU or credentials. Some are

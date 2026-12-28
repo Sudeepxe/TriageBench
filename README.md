@@ -133,9 +133,8 @@ uv pip install -e ".[dev,encoder,llm,plots]"
 make test lint
 ```
 
-Install all four extras even if you only want the tests: the test suite imports
-PyTorch, which `make setup` does not install. On Linux the full environment took
-6.4 GB.
+The full environment took 6.4 GB on Linux. To run only the tests, `make setup`
+is enough; the encoder tests are then skipped because PyTorch is missing.
 
 ## Quick start
 
@@ -198,8 +197,8 @@ uv run python scripts/train_baseline.py --output-dir /tmp/arm0
 
 The last command trains the TF-IDF arm and keeps its output away from the
 committed results. [Reproducing the experiments](docs/REPRODUCING.md) covers the
-other arms, expected run times and a workaround for `make inspect-sample`, which
-currently fails.
+other arms, expected run times and how to compare your run with the published
+one.
 
 ## Visual showcase
 
@@ -255,7 +254,7 @@ TriageBench/
 │   ├── evaluation/           Metrics, bootstrap intervals, long-tail policy
 │   ├── models/               TF-IDF baseline, prompts, QLoRA configuration
 │   └── utils/                Git commit and split metadata
-├── tests/                    Unit, smoke and release-integrity tests
+├── tests/                    Unit, end-to-end, smoke and release-integrity tests
 ├── Makefile                  Setup, test, lint and data shortcuts
 └── pyproject.toml            Dependencies and tool settings
 ```
@@ -376,21 +375,22 @@ that the project's own code does not read.
 ## Testing
 
 ```bash
-make test   # pytest
-make lint   # Ruff
+make test             # pytest
+make lint typecheck   # Ruff and mypy
+make verify-results   # rebuild and rescore the committed results
 ```
 
-The tests cover parsing, splitting, leakage controls, metrics, prompts, training
-smoke checks and the integrity of the committed results. None of them need the
-dataset or a GPU.
+The tests cover parsing, splitting, leakage controls, metrics, prompts, the
+dataset download, the pipeline from CSV to Arm 0 results, and the integrity of
+the committed results. None of them need the dataset or a GPU.
 
-On Linux with Python 3.13, checked on 2026-12-28, 127 tests passed and 8 were
-skipped, and lint was clean. The skipped tests need MLX, CUDA, Apple's GPU
-backend or `7z`. The v1.0.0 log records 134 passed and 1 skipped on the
-original Mac.
+GitHub Actions runs all of this on every pull request, on Python 3.11 and 3.13,
+with the MLX tests on Apple Silicon. On Linux, checked on 2026-12-28, 156 tests
+passed and 7 were skipped because they need MLX, CUDA or Apple's GPU backend.
 
-**GitHub Actions is currently failing** at the dependency installation step,
-before any test runs.
+A separate workflow scans the code and the locked dependencies for known
+vulnerabilities. Another reruns Arm 0 from the public dataset on request. See
+[Engineering](docs/ENGINEERING.md).
 
 ## Roadmap
 
@@ -410,7 +410,6 @@ These are gaps the project has documented, with no dates set.
 - Frontier-API reference arm
 - Saved predictions for Arms 0 and 1, which would allow paired tests between arms
 - More seeds for QLoRA at full data
-- Fixes for the sample download and the CI workflow
 
 ## Limitations
 
@@ -428,13 +427,6 @@ These are gaps the project has documented, with no dates set.
 - **One laptop, one product.** Timings and accuracy may not carry over to other
   hardware or issue trackers.
 
-Known repository issues:
-
-- `make inspect-sample` and `make download-full` stop with
-  `KeyError: 'download'`. See the
-  [workaround](docs/REPRODUCING.md#known-issue-sample-and-full-archive-downloads).
-- The CI workflow fails while installing dependencies.
-
 The full list is in [Limitations](docs/LIMITATIONS.md).
 
 ## Documentation
@@ -447,6 +439,7 @@ The full list is in [Limitations](docs/LIMITATIONS.md).
 | [Reproducing](docs/REPRODUCING.md) | The full pipeline, step by step |
 | [Error analysis](docs/ERROR_ANALYSIS.md) | Where the QLoRA model fails |
 | [Production analysis](docs/PRODUCTION_ANALYSIS.md) | Latency, memory, training time and cost |
+| [Engineering](docs/ENGINEERING.md) | Tests, CI, result checks and security scanning |
 | [Experiment log](docs/EXPERIMENT_LOG.md) | Every run, including failures and corrections |
 
 The [documentation index](docs/README.md) lists the rest.
