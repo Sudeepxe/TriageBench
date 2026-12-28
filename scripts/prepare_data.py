@@ -22,6 +22,7 @@ import json
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 from pathlib import Path
@@ -33,6 +34,7 @@ from triagebench.data.remote_zip import HTTPRangeFile  # noqa: E402
 ZIP_URL = "https://zenodo.org/api/records/15348468/files/Eclipse_dataset.zip/content"
 PLATFORM_MEMBER = "Eclipse/P_Platform/Platform_dataset_issues.csv"
 
+ZIP_DEFLATE64 = 9  # not supported by Python's zipfile
 LOCAL_HEADER_FIXED_SIZE = 30  # bytes, per ZIP spec, before filename/extra
 
 
@@ -277,6 +279,39 @@ def extract_member(zf: zipfile.ZipFile, member: str, dest: Path, expected_size: 
     print(f"Wrote {dest} ({written / 1e9:.2f} GB)")
 
 
+def extract_member_with_7z(archive: Path, member: str, dest: Path, expected_size: int) -> None:
+    """Extract one Deflate64 member with 7z and check its size.
+
+    Python's zipfile cannot decode ZIP method 9 (Deflate64), which the
+    upstream archive uses. `archive` is never deleted here, so a failed
+    extraction can be diagnosed or retried without downloading again.
+    """
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    print(f"  running 7z to decompress {member} from {archive}")
+    with tempfile.TemporaryDirectory(dir=dest.parent, prefix=".extract-") as tmp:
+        result = subprocess.run(
+            ["7z", "x", str(archive), f"-o{tmp}", "-y", member],
+            capture_output=True, text=True,
+        )
+        print(result.stdout[-3000:])
+        if result.returncode != 0:
+            print(result.stderr[-3000:], file=sys.stderr)
+            print(f"  7z extraction FAILED. {archive} is kept.", file=sys.stderr)
+            sys.exit(1)
+        # 7z verifies the CRC itself; this is a cheap second check against
+        # silent truncation.
+        extracted = Path(tmp) / member
+        actual_size = extracted.stat().st_size if extracted.exists() else 0
+        if actual_size != expected_size:
+            print(
+                f"ERROR: integrity check failed. Extracted {actual_size} bytes, expected exactly "
+                f"{expected_size} bytes (from the ZIP's own uncompressed-size field). {archive} is kept.",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        extracted.replace(dest)
+
+
 def cmd_extract_platform(args: argparse.Namespace) -> None:
     member = args.member
     dest = Path(args.output)
@@ -284,7 +319,11 @@ def cmd_extract_platform(args: argparse.Namespace) -> None:
     if args.local_archive:
         print(f"Reading local archive {args.local_archive}")
         with zipfile.ZipFile(args.local_archive) as zf:
-            extract_member(zf, member, dest, None)
+            info = zf.getinfo(member)
+            if info.compress_type != ZIP_DEFLATE64:
+                extract_member(zf, member, dest, info.file_size)
+                return
+        extract_member_with_7z(Path(args.local_archive), member, dest, info.file_size)
         return
 
     print(f"Opening remote ZIP central directory over HTTP range requests: {ZIP_URL}")
@@ -311,7 +350,7 @@ def cmd_extract_platform(args: argparse.Namespace) -> None:
         # a *minimal* single-entry local container (this member's local
         # header + data at local offset 0, plus a freshly-built central
         # directory/EOCD) and hand it to 7z, which does support Deflate64.
-        if info.compress_type != 9:
+        if info.compress_type != ZIP_DEFLATE64:
             print(f"ERROR: unsupported compression method {info.compress_type}", file=sys.stderr)
             sys.exit(1)
 
@@ -325,53 +364,17 @@ def cmd_extract_platform(args: argparse.Namespace) -> None:
         finalize_container(container, zf, member, local_data_start)
         print(f"  finalized container (appended central directory + EOCD) -> {container}")
 
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        print(f"  running 7z to decompress {member} from {container}")
         t0 = time.time()
-        result = subprocess.run(
-            ["7z", "x", str(container), f"-o{dest.parent}", "-y", member],
-            capture_output=True, text=True,
-        )
-        print(result.stdout[-3000:])
-        if result.returncode != 0:
-            print(result.stderr[-3000:], file=sys.stderr)
-            print(
-                f"  7z extraction FAILED. The downloaded container at {container} is kept "
-                "(not deleted) so the run can be diagnosed or retried without re-downloading.",
-                file=sys.stderr,
-            )
-            sys.exit(1)
-        extracted_path = dest.parent / member
-        extracted_path.rename(dest)
+        extract_member_with_7z(container, member, dest, info.file_size)
 
-        # Integrity check: the decompressed output size must exactly match
-        # the uncompressed size recorded in the ZIP's own metadata. 7z
-        # verifies CRC internally during extraction (and would normally
-        # exit non-zero on a CRC failure), but this is a cheap, explicit
-        # second check against silent truncation/corruption before we
-        # delete the only copy of the ~8GB compressed download.
-        actual_size = dest.stat().st_size
-        if actual_size != info.file_size:
-            print(
-                f"ERROR: integrity check failed. Extracted {dest} is {actual_size} bytes, "
-                f"expected exactly {info.file_size} bytes (from the ZIP's own uncompressed-size "
-                f"field). NOT deleting {container} -- do not trust {dest} for measurement.",
-                file=sys.stderr,
-            )
-            sys.exit(1)
-
-        # Only reached on a verified-correct extraction: safe to clean up
-        # the now-empty extracted directory tree, the compressed
-        # container, and its progress sidecar.
-        for p in sorted(dest.parent.glob("Eclipse/**/*"), reverse=True):
-            if p.is_dir():
-                p.rmdir()
-        (dest.parent / "Eclipse").rmdir() if (dest.parent / "Eclipse").exists() else None
+        # Only reached on a verified-correct extraction (the helper exits
+        # otherwise and leaves the container in place): safe to delete the
+        # only copy of the ~8GB compressed download and its progress sidecar.
         container.unlink(missing_ok=True)
         _progress_path(container).unlink(missing_ok=True)
         print(
             f"  7z extraction complete and size-verified in {time.time()-t0:.0f}s "
-            f"-> {dest} ({actual_size/1e9:.2f} GB, matches expected uncompressed size exactly)"
+            f"-> {dest} ({info.file_size/1e9:.2f} GB, matches expected uncompressed size exactly)"
         )
 
 
