@@ -17,7 +17,7 @@ flowchart LR
 |---|---|---|
 | [`ci.yml`](../.github/workflows/ci.yml) | Lint, types and committed results | Ruff and mypy pass, and the summaries and plots rebuild from the result files |
 | | Tests | The suite passes on Python 3.11 and 3.13 with at least 90% line coverage of `src/` |
-| | MLX tests | The LoRA code works on Apple Silicon and the Arm 2 to 4 scripts load |
+| | MLX tests | The LoRA code works on MLX's CPU build and the Arm 2 to 4 scripts load |
 | [`security.yml`](../.github/workflows/security.yml) | CodeQL | No known insecure pattern in the Python code or the workflows |
 | | Known vulnerabilities | No unaccepted advisory affects a package in `uv.lock` |
 | [`benchmark.yml`](../.github/workflows/benchmark.yml) | Arm 0 | The published Arm 0 accuracy can be reproduced from the raw data |
@@ -77,7 +77,24 @@ and choose **Run workflow**, or add the `benchmark` label to a pull request. The
 comparison appears in the run summary. Only metrics and issue ids are kept, never
 the dataset text.
 
-**First run on GitHub:** started on 2026-12-28. Results: not yet measured.
+**First run, 2026-12-28:** [passed](https://github.com/Sudeepxe/TriageBench/actions/runs/52335485060)
+on a GitHub Linux runner (AMD EPYC 7763, 4 CPUs, 16 GB). The published run used an
+Apple M5.
+
+- The parsing reports for the sample and for all Platform issues were identical
+  to the committed files, and so were the four splits.
+- At 50 and 200 examples per class, all eight figures agreed to four decimals.
+- At 1,000 per class and at full data, the largest difference was 0.0028.
+
+| Full training data | Published | Rerun | Difference |
+|---|---:|---:|---:|
+| Macro-F1, in-distribution | 0.6295 | 0.6267 | -0.0028 |
+| Macro-F1, temporal shift | 0.4261 | 0.4263 | +0.0002 |
+| Micro-F1, in-distribution | 0.7399 | 0.7398 | -0.0001 |
+| Micro-F1, temporal shift | 0.6126 | 0.6123 | -0.0004 |
+
+The run took 65 minutes, 48 of them downloading and measuring the dataset. The
+published figures stay as they are; this run only checks them.
 
 ### 3. The other arms
 
@@ -115,4 +132,5 @@ machines.
 - `configs/experiments.yaml` says Arms 0 and 1 were also scored on the
   500-example subset. They were not. The frozen file is left as it was, and
   [Limitations](LIMITATIONS.md) has the correct statement.
-- The MLX tests use small synthetic layers. No workflow loads the 1.5B model.
+- The MLX tests use small synthetic layers on a CPU. No workflow uses an Apple
+  GPU or loads the 1.5B model.

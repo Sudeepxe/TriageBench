@@ -929,3 +929,24 @@ Every major run is recorded here, including failures. Chronological order.
   cloud never used; Arm 5 not evaluated).
 - **Result**: no new measurements affect any reported number.
 
+
+## 2026-12-28 — EXP-009: Arm 0 rerun from the raw dataset on Linux
+
+- **Purpose**: check that the published Arm 0 figures can be reproduced on another
+  machine. No published result was replaced.
+- **How**: `.github/workflows/benchmark.yml`,
+  [run 52335485060](https://github.com/Sudeepxe/TriageBench/actions/runs/52335485060),
+  on a GitHub runner (AMD EPYC 7763, 4 CPUs, 16 GB, Python 3.12, scikit-learn
+  1.9.0). Code at `fc35eae`; the result files record the pull request's temporary
+  merge commit, `fd02d79`. The ±0.005 tolerance was committed before the run.
+- **Data**: `reports/phase1_sample.json` and `reports/phase1_platform.json` were
+  regenerated without any difference, and all four splits held the same issues as
+  the frozen ones.
+- **Accuracy**: all 16 figures were within tolerance. The eight at 50 and 200 per
+  class agreed to four decimals. The largest differences were -0.0028 (macro-F1,
+  in-distribution, full data) and +0.0011 (micro-F1, temporal shift, 1,000 per
+  class).
+- **Not explained**: why the two larger training sizes differ slightly when the
+  smaller ones do not. Solver convergence and floating-point differences between
+  platforms are plausible causes, but neither was isolated.
+- **Fit time at full data**: 111.4s on this runner against 50.9s on the M5.

@@ -385,12 +385,13 @@ dataset download, the pipeline from CSV to Arm 0 results, and the integrity of
 the committed results. None of them need the dataset or a GPU.
 
 GitHub Actions runs all of this on every pull request, on Python 3.11 and 3.13,
-with the MLX tests on Apple Silicon. On Linux, checked on 2026-12-28, 156 tests
+with the MLX tests on a CPU. On Linux, checked on 2026-12-28, 156 tests
 passed and 7 were skipped because they need MLX, CUDA or Apple's GPU backend.
 
 A separate workflow scans the code and the locked dependencies for known
-vulnerabilities. Another reruns Arm 0 from the public dataset on request. See
-[Engineering](docs/ENGINEERING.md).
+vulnerabilities. Another reruns Arm 0 from the public dataset on request. Its
+first run, on 2026-12-28, rebuilt identical splits and matched every published
+accuracy figure to within 0.003. See [Engineering](docs/ENGINEERING.md).
 
 ## Roadmap
 

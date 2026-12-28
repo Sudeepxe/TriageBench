@@ -98,8 +98,10 @@ uv run python scripts/error_analysis_arm4.py \
 
 ## What has been checked
 
-On 2026-12-28 the installation, tests, lint, aggregation, cost table and plot
-commands were run on Linux with Python 3.13. The regenerated JSON matched the
-committed files exactly. The dataset download, model training and Apple-only
-steps were not rerun; their results come from the original runs in the
-[experiment log](EXPERIMENT_LOG.md).
+On 2026-12-28 a GitHub Linux runner downloaded the Platform issues, rebuilt
+identical splits and reran Arm 0. Every accuracy figure was within 0.003 of the
+published one. The tests, aggregation, cost table and plots were also run on
+Linux. [Engineering](ENGINEERING.md#2-arm-0-from-the-raw-dataset) has the figures.
+
+Arms 1 to 4 and `make download-full` were not rerun. The results of those arms
+come from the original runs in the [experiment log](EXPERIMENT_LOG.md).
